@@ -19,10 +19,11 @@ export function OsmTiles() {
 }
 
 export default function EventsMap({ events, height = 560 }: { events: UthonEvent[]; height?: number }) {
+  const single = events.length === 1 ? events[0].location.geo.coordinates : null;
   return (
     <MapContainer
-      center={BD_CENTER}
-      zoom={7}
+      center={single ? [single[1], single[0]] : BD_CENTER}
+      zoom={single ? 13 : 7}
       minZoom={6}
       scrollWheelZoom={false}
       style={{ height }}
