@@ -8,14 +8,14 @@ import type { EventType } from "@/lib/types";
 import { useNow } from "@/lib/use-now";
 import { cn } from "@/lib/utils";
 
-export function TypeBadge({ type, className }: { type: EventType; className?: string }) {
+export function TypeBadge({ type, label, className }: { type: EventType; label?: string; className?: string }) {
   const { icon: Icon, color } = TYPE_META[type];
   return (
     <Badge
       className={cn("gap-1 border-0 font-medium text-white", className)}
       style={{ backgroundColor: color }}
     >
-      <Icon className="size-3" /> {type}
+      <Icon className="size-3" /> {label ?? type}
     </Badge>
   );
 }

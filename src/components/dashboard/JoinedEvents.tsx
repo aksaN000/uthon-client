@@ -9,6 +9,7 @@ import EventImage from "@/components/events/EventImage";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { typeLabel } from "@/lib/event-types";
 import { formatDateTime } from "@/lib/format";
 import { buildIcs, downloadIcs } from "@/lib/ics";
 import type { JoinedItem } from "@/lib/types";
@@ -99,7 +100,7 @@ export default function JoinedEvents() {
             </Link>
             <div className="min-w-0 flex-1 space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <TypeBadge type={item.event.type} />
+                <TypeBadge type={item.event.type} label={typeLabel(item.event)} />
                 {statusBadge(item, past)}
                 {!past && <CountdownBadge date={item.event.eventDate} className="border" />}
               </div>

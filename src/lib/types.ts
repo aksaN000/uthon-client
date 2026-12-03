@@ -7,6 +7,7 @@ export const EVENT_TYPES = [
   "Health Camp",
   "Education",
   "Blood Donation Camp",
+  "Other",
 ] as const;
 
 export const TRAVEL_MODES = ["Walking", "Rickshaw", "Bus", "CNG", "Car", "Motorbike", "Bicycle"] as const;
@@ -40,6 +41,7 @@ export type UthonEvent = {
   title: string;
   description: string;
   type: EventType;
+  customType?: string | null;
   thumbnail: string;
   location: EventLocation;
   eventDate: string;
@@ -140,6 +142,7 @@ export type Impact = {
     eventId: string;
     title: string;
     type: EventType;
+    customType?: string | null;
     district: string;
     eventDate: string;
     hours: number;
@@ -154,6 +157,7 @@ export type Certificate = {
     id: string;
     title: string;
     type: EventType;
+    customType?: string | null;
     eventDate: string;
     hours: number;
     district: string;

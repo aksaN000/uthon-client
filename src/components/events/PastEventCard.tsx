@@ -1,6 +1,7 @@
 import { CalendarDays, FileClock, HandHeart, MapPin, Package, UserCheck } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
+import { typeLabel } from "@/lib/event-types";
 import { formatDate } from "@/lib/format";
 import type { UthonEvent } from "@/lib/types";
 import { SampleBadge, TypeBadge } from "./EventBadges";
@@ -20,7 +21,7 @@ export default function PastEventCard({ event }: { event: UthonEvent }) {
           className="aspect-[16/10] transition duration-500 group-hover:scale-[1.03]"
         />
         <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
-          <TypeBadge type={event.type} />
+          <TypeBadge type={event.type} label={typeLabel(event)} />
           <Badge className="border-0 bg-leaf text-leaf-foreground">Completed</Badge>
         </div>
         {event.seed && <SampleBadge className="absolute bottom-3 left-3" />}

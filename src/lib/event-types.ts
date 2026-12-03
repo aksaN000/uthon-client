@@ -1,6 +1,7 @@
 import {
   BookOpen,
   Droplet,
+  HandHelping,
   HeartPulse,
   type LucideIcon,
   Shirt,
@@ -22,4 +23,9 @@ export const TYPE_META: Record<EventType, TypeMeta> = {
   "Health Camp": { slug: "health-camp", icon: HeartPulse, color: "#b2445a", cover: "/covers/health-camp.svg" },
   Education: { slug: "education", icon: BookOpen, color: "#c98a1d", cover: "/covers/education.svg" },
   "Blood Donation Camp": { slug: "blood-donation-camp", icon: Droplet, color: "#a83232", cover: "/covers/blood-donation-camp.svg" },
+  Other: { slug: "other", icon: HandHelping, color: "#76598a", cover: "/covers/other.svg" },
 };
+
+export function typeLabel(event: { type: EventType; customType?: string | null }) {
+  return event.type === "Other" && event.customType ? event.customType : event.type;
+}

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ApiError, apiFetch } from "@/lib/api";
+import { typeLabel } from "@/lib/event-types";
 import { formatDate, formatTime, hoursLabel } from "@/lib/format";
 import type { Certificate } from "@/lib/types";
 
@@ -36,7 +37,7 @@ export default async function VerifyCodePage({ params }: PageProps<"/verify/[cod
   const rows = [
     ["Volunteer", certificate.volunteer],
     ["Event", event.title],
-    ["Type", event.type],
+    ["Type", typeLabel(event)],
     ["Where", `${event.area}, ${event.district}`],
     ["Date", formatDate(event.eventDate)],
     ["Verified hours", hoursLabel(event.hours)],

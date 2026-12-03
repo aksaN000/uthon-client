@@ -9,6 +9,7 @@ import ImpactReport from "@/components/events/ImpactReport";
 import { EventsMap } from "@/components/map";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ApiError, apiFetch } from "@/lib/api";
+import { typeLabel } from "@/lib/event-types";
 import { formatDate, formatTime, hoursLabel } from "@/lib/format";
 import type { PhotoCredit, UthonEvent } from "@/lib/types";
 
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: PageProps<"/events/[id]">): P
   if (!event) return { title: "Event not found" };
   return {
     title: event.title,
-    description: `${event.type} in ${event.location.area}, ${event.location.district} on ${formatDate(event.eventDate)}.`,
+    description: `${typeLabel(event)} in ${event.location.area}, ${event.location.district} on ${formatDate(event.eventDate)}.`,
   };
 }
 
@@ -53,7 +54,7 @@ export default async function EventPage({ params }: PageProps<"/events/[id]">) {
           className="aspect-[16/9] rounded-3xl sm:aspect-[21/8]"
         />
         <div className="absolute left-4 top-4 flex gap-2">
-          <TypeBadge type={event.type} className="text-sm" />
+          <TypeBadge type={event.type} label={typeLabel(event)} className="text-sm" />
           <CountdownBadge date={event.eventDate} className="text-sm" />
           {event.seed && <SampleBadge className="text-sm" />}
         </div>

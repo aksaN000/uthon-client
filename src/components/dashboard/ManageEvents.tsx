@@ -21,6 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { typeLabel } from "@/lib/event-types";
 import { formatDateTime } from "@/lib/format";
 import type { UthonEvent } from "@/lib/types";
 import { authedFetch, sendJson } from "@/lib/use-api";
@@ -103,7 +104,7 @@ export default function ManageEvents() {
               <EventImage src={event.thumbnail} alt={event.title} type={event.type} sizes="200px" className="aspect-[16/10] w-full shrink-0 rounded-xl sm:w-44" />
               <div className="min-w-0 flex-1 space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <TypeBadge type={event.type} />
+                  <TypeBadge type={event.type} label={typeLabel(event)} />
                   {isPast && !event.report && (
                     <Badge variant="outline" className="gap-1 border-marigold text-foreground">
                       <FileWarning className="size-3" /> Report pending

@@ -1,6 +1,7 @@
 import { CalendarDays, MapPin } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { typeLabel } from "@/lib/event-types";
 import { formatDate, formatTime } from "@/lib/format";
 import type { UthonEvent } from "@/lib/types";
 import { CountdownBadge, SampleBadge, SpotsBar, TypeBadge } from "./EventBadges";
@@ -17,7 +18,7 @@ export default function EventCard({ event }: { event: UthonEvent }) {
           className="aspect-[16/10] transition duration-500 group-hover:scale-[1.03]"
         />
         <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
-          <TypeBadge type={event.type} />
+          <TypeBadge type={event.type} label={typeLabel(event)} />
           <CountdownBadge date={event.eventDate} />
         </div>
         {event.seed && <SampleBadge className="absolute bottom-3 left-3" />}

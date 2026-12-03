@@ -3,7 +3,7 @@
 import "leaflet/dist/leaflet.css";
 import Link from "next/link";
 import { CircleMarker, MapContainer, Popup, TileLayer } from "react-leaflet";
-import { TYPE_META } from "@/lib/event-types";
+import { TYPE_META, typeLabel } from "@/lib/event-types";
 import { formatDate } from "@/lib/format";
 import type { UthonEvent } from "@/lib/types";
 
@@ -43,7 +43,7 @@ export default function EventsMap({ events, height = 560 }: { events: UthonEvent
             <Popup>
               <div className="min-w-48 space-y-1">
                 <p className="text-xs font-semibold" style={{ color }}>
-                  {event.type}
+                  {typeLabel(event)}
                 </p>
                 <p className="text-sm font-semibold leading-snug">{event.title}</p>
                 <p className="text-xs text-gray-600">
