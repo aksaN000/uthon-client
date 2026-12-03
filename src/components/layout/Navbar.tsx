@@ -22,7 +22,7 @@ const NAV_LINKS = [
 function NavLinks({ vertical = false }: { vertical?: boolean }) {
   const pathname = usePathname();
   const current = NAV_LINKS.map((link) => link.href)
-    .filter((href) => pathname === href || pathname.startsWith(`${href}/`))
+    .filter((href) => pathname === href || (pathname.startsWith(`${href}/`) && pathname !== "/events/create"))
     .sort((a, b) => b.length - a.length)[0];
   return NAV_LINKS.map(({ href, label }) => {
     const active = href === current;
