@@ -2,7 +2,7 @@ import { BadgeCheck, HandHeart, Package, Users } from "lucide-react";
 import { formatDate } from "@/lib/format";
 import type { EventReport } from "@/lib/types";
 
-export default function ImpactReport({ report }: { report: EventReport }) {
+export default function ImpactReport({ report, checkedIn }: { report: EventReport; checkedIn: number }) {
   const headline = report.itemsDistributed[0];
   return (
     <section className="mt-10 rounded-3xl border-2 border-leaf/40 bg-leaf/5 p-6 sm:p-8">
@@ -13,7 +13,7 @@ export default function ImpactReport({ report }: { report: EventReport }) {
       <p className="mt-1 text-sm text-muted-foreground">Published by the organiser on {formatDate(report.submittedAt)}</p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
-        <Stat icon={Users} value={report.volunteersPresent} label="Volunteers checked in" />
+        <Stat icon={Users} value={checkedIn} label="Volunteers checked in" />
         <Stat icon={HandHeart} value={report.peopleReached} label="People reached" />
         {headline && <Stat icon={Package} value={headline.quantity} label={headline.item} />}
       </div>

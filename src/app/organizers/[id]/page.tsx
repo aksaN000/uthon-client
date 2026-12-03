@@ -2,10 +2,15 @@ import { CalendarCheck, FileCheck2, MapPin, UserCheck } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EventGrid } from "@/components/events/EventCard";
+import PastEventCard from "@/components/events/PastEventCard";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ApiError, apiFetch } from "@/lib/api";
 import { formatDate } from "@/lib/format";
-import type { OrganizerProfile } from "@/lib/types";
+import type { OrganizerProfile, UthonEvent } from "@/lib/types";
+
+function hasEnded(event: UthonEvent) {
+  return new Date(event.eventDate).getTime() + event.durationHours * 3600e3 <= Date.now();
+}
 
 async function getProfile(id: string) {
   try {
@@ -25,9 +30,8 @@ export async function generateMetadata({ params }: PageProps<"/organizers/[id]">
 export default async function OrganizerPage({ params }: PageProps<"/organizers/[id]">) {
   const { id } = await params;
   const { organizer, memberSince, stats, events } = await getProfile(id);
-  const now = new Date().toISOString();
-  const future = events.filter((e) => e.eventDate >= now).reverse();
-  const past = events.filter((e) => e.eventDate < now);
+  const future = events.filter((e) => !hasEnded(e)).reverse();
+  const past = events.filter(hasEnded);
 
   const facts = [
     { icon: CalendarCheck, value: String(stats.eventsHeld), label: "Events held" },
@@ -77,8 +81,10 @@ export default async function OrganizerPage({ params }: PageProps<"/organizers/[
       {past.length > 0 && (
         <section className="mt-12">
           <h2 className="text-2xl font-semibold">Past events</h2>
-          <div className="mt-6">
-            <EventGrid events={past} />
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {past.map((event) => (
+              <PastEventCard key={event._id} event={event} />
+            ))}
           </div>
         </section>
       )}

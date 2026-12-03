@@ -55,7 +55,7 @@ export default async function EventPage({ params }: PageProps<"/events/[id]">) {
         />
         <div className="absolute left-4 top-4 flex gap-2">
           <TypeBadge type={event.type} label={typeLabel(event)} className="text-sm" />
-          <CountdownBadge date={event.eventDate} className="text-sm" />
+          <CountdownBadge date={event.eventDate} hours={event.durationHours} className="text-sm" />
           {event.seed && <SampleBadge className="text-sm" />}
         </div>
       </div>
@@ -109,7 +109,7 @@ export default async function EventPage({ params }: PageProps<"/events/[id]">) {
             </section>
           )}
 
-          {event.report && <ImpactReport report={event.report} />}
+          {event.report && <ImpactReport report={event.report} checkedIn={event.counts.attended} />}
 
           {ended && !event.report && (
             <p className="mt-10 rounded-2xl border border-dashed p-6 text-muted-foreground">

@@ -77,7 +77,7 @@ export default function ProfileView() {
                   {Object.entries(impact.hoursByType)
                     .sort((a, b) => b[1] - a[1])
                     .map(([type, hours]) => {
-                      const meta = TYPE_META[type as EventType];
+                      const meta = TYPE_META[type as EventType] ?? TYPE_META.Other;
                       return (
                         <li key={type}>
                           <div className="flex justify-between text-sm">
