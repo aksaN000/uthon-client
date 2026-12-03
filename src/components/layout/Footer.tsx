@@ -8,6 +8,7 @@ const COLUMNS = [
     title: "Explore",
     links: [
       { href: "/events", label: "Upcoming events" },
+      { href: "/events/past", label: "Past events and impact" },
       { href: "/coverage", label: "Coverage map" },
       { href: "/events/create", label: "Organise an event" },
     ],

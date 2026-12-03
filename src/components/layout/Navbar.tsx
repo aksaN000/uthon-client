@@ -14,14 +14,18 @@ import UserMenu from "./UserMenu";
 
 const NAV_LINKS = [
   { href: "/events", label: "Upcoming Events" },
+  { href: "/events/past", label: "Past Events" },
   { href: "/coverage", label: "Coverage Map" },
   { href: "/verify", label: "Verify Certificate" },
 ];
 
 function NavLinks({ vertical = false }: { vertical?: boolean }) {
   const pathname = usePathname();
+  const current = NAV_LINKS.map((link) => link.href)
+    .filter((href) => pathname === href || pathname.startsWith(`${href}/`))
+    .sort((a, b) => b.length - a.length)[0];
   return NAV_LINKS.map(({ href, label }) => {
-    const active = pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+    const active = href === current;
     return (
       <Link
         key={href}

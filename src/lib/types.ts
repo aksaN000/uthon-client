@@ -33,6 +33,8 @@ export type EventReport = {
   submittedAt: string;
 };
 
+export type PhotoCredit = { author: string; license: string; source: string };
+
 export type UthonEvent = {
   _id: string;
   title: string;
@@ -51,7 +53,21 @@ export type UthonEvent = {
   updatedAt: string;
   distanceMeters?: number;
   seed?: boolean;
+  photoCredits?: PhotoCredit[];
 };
+
+export type PastSummary = {
+  eventsHeld: number;
+  reportsPublished: number;
+  peopleReached: number;
+  checkedIn: number;
+  attendanceRate: number | null;
+  verifiedHours: number;
+  districts: number;
+  topItems: { item: string; quantity: number }[];
+};
+
+export type PastEvents = { events: UthonEvent[]; summary: PastSummary };
 
 export type ParticipantStatus = "going" | "waitlisted" | "cancelled" | "released";
 
