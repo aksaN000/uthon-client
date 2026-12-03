@@ -28,10 +28,10 @@ export function SampleBadge({ className }: { className?: string }) {
   );
 }
 
-export function CountdownBadge({ date, className }: { date: string; className?: string }) {
+export function CountdownBadge({ date, hours, className }: { date: string; hours: number; className?: string }) {
   const now = useNow();
   if (now === null) return null;
-  const label = countdown(date, now);
+  const label = countdown(date, now, hours);
   const soon = label === "Today" || label === "Tomorrow" || label === "Happening now" || label.endsWith("min");
 
   return (

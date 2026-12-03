@@ -21,10 +21,10 @@ export function formatDateTime(value: string | Date) {
   return `${formatDate(value)}, ${formatTime(value)}`;
 }
 
-export function countdown(value: string | Date, now = Date.now()) {
+export function countdown(value: string | Date, now = Date.now(), durationHours = 3) {
   const target = new Date(value).getTime();
   const diff = target - now;
-  if (diff < 0) return diff > -6 * 3600e3 ? "Happening now" : "Finished";
+  if (diff < 0) return now < target + durationHours * 3600e3 ? "Happening now" : "Finished";
 
   const dayKey = (t: number) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date(t));
   const days = Math.round((Date.parse(dayKey(target)) - Date.parse(dayKey(now))) / 86400e3);

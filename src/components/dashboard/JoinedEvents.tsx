@@ -102,7 +102,7 @@ export default function JoinedEvents() {
               <div className="flex flex-wrap items-center gap-2">
                 <TypeBadge type={item.event.type} label={typeLabel(item.event)} />
                 {statusBadge(item, past)}
-                {!past && <CountdownBadge date={item.event.eventDate} className="border" />}
+                {!past && <CountdownBadge date={item.event.eventDate} hours={item.event.durationHours} className="border" />}
               </div>
               <Link href={`/events/${item.event._id}`} className="block truncate text-lg font-semibold hover:underline">
                 {item.event.title}

@@ -19,7 +19,7 @@ export default function EventCard({ event }: { event: UthonEvent }) {
         />
         <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
           <TypeBadge type={event.type} label={typeLabel(event)} />
-          <CountdownBadge date={event.eventDate} />
+          <CountdownBadge date={event.eventDate} hours={event.durationHours} />
         </div>
         {event.seed && <SampleBadge className="absolute bottom-3 left-3" />}
       </div>
