@@ -46,7 +46,7 @@ export default function CoverageExplorer() {
     <div className="space-y-8">
       <div className="flex flex-col gap-3 sm:flex-row">
         <Select value={type} onValueChange={(value) => { setType(value); setSelected(null); }}>
-          <SelectTrigger className="h-11 sm:w-64" aria-label="Event type">
+          <SelectTrigger className="w-full data-[size=default]:h-11 sm:w-64" aria-label="Event type">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -59,7 +59,7 @@ export default function CoverageExplorer() {
           </SelectContent>
         </Select>
         <Select value={days} onValueChange={setDays}>
-          <SelectTrigger className="h-11 sm:w-52" aria-label="Time window">
+          <SelectTrigger className="w-full data-[size=default]:h-11 sm:w-52" aria-label="Time window">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
