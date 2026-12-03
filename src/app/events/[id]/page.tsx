@@ -93,7 +93,7 @@ export default async function EventPage({ params }: PageProps<"/events/[id]">) {
             <p className="mt-3 whitespace-pre-line text-lg leading-relaxed text-muted-foreground">{event.description}</p>
           </section>
 
-          {event.itemsToBring.length > 0 && (
+          {!ended && event.itemsToBring.length > 0 && (
             <section className="mt-10">
               <h2 className="flex items-center gap-2 text-2xl font-semibold">
                 <PackageCheck className="size-6 text-primary" /> What to bring

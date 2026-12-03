@@ -3,6 +3,7 @@ import { formatDate } from "@/lib/format";
 import type { EventReport } from "@/lib/types";
 
 export default function ImpactReport({ report }: { report: EventReport }) {
+  const headline = report.itemsDistributed[0];
   return (
     <section className="mt-10 rounded-3xl border-2 border-leaf/40 bg-leaf/5 p-6 sm:p-8">
       <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-leaf">
@@ -14,11 +15,7 @@ export default function ImpactReport({ report }: { report: EventReport }) {
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
         <Stat icon={Users} value={report.volunteersPresent} label="Volunteers checked in" />
         <Stat icon={HandHeart} value={report.peopleReached} label="People reached" />
-        <Stat
-          icon={Package}
-          value={report.itemsDistributed.reduce((sum, item) => sum + item.quantity, 0)}
-          label="Items distributed"
-        />
+        {headline && <Stat icon={Package} value={headline.quantity} label={headline.item} />}
       </div>
 
       {report.itemsDistributed.length > 0 && (
