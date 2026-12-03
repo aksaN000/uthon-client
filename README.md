@@ -2,7 +2,7 @@
 
 **Uthon** (উঠোন, the courtyard where neighbours gather) is a community service platform for Bangladesh. People create local social-service events such as winter clothes drives, cleanups, tree planting and flood relief, others join them, and everyone can see where help is already going and where it is not.
 
-**Live site:** https://uthon.vercel.app
+**Live site:** https://uthon-client.vercel.app
 **Server repository:** https://github.com/aksaN000/uthon-server
 
 **Try it without signing up:** the login page has two demo buttons, one for a volunteer and one for an organiser.
