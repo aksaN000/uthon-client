@@ -38,7 +38,8 @@ export default function EventFilters({ sorts = UPCOMING_SORTS, showViewToggle = 
     startTransition(() => router.replace(`${pathname}?${next.toString()}`, { scroll: false }));
   };
 
-  const type = params.get("type");
+  const type = EVENT_TYPES.find((option) => option === params.get("type"));
+  const division = DIVISIONS.find((option) => option === params.get("division"));
   const view = params.get("view") === "map" ? "map" : "list";
   const hasFilters = ["search", "type", "division", "sort"].some((key) => params.get(key));
 
@@ -62,8 +63,24 @@ export default function EventFilters({ sorts = UPCOMING_SORTS, showViewToggle = 
           />
         </form>
         <div className="grid grid-cols-2 gap-3 sm:flex">
-          <Select value={params.get("division") ?? ALL} onValueChange={(value) => update({ division: value })}>
-            <SelectTrigger className="h-11 min-w-40" aria-label="Division">
+          <Select value={type ?? ALL} onValueChange={(value) => update({ type: value })}>
+            <SelectTrigger className="w-full data-[size=default]:h-11 sm:w-52" aria-label="Event type">
+              <SelectValue placeholder="All types" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={ALL}>All types</SelectItem>
+              {EVENT_TYPES.map((option) => {
+                const { icon: Icon, color } = TYPE_META[option];
+                return (
+                  <SelectItem key={option} value={option}>
+                    <Icon style={{ color }} /> {option}
+                  </SelectItem>
+                );
+              })}
+            </SelectContent>
+          </Select>
+          <Select value={division ?? ALL} onValueChange={(value) => update({ division: value })}>
+            <SelectTrigger className="w-full data-[size=default]:h-11 sm:w-44" aria-label="Division">
               <SelectValue placeholder="All divisions" />
             </SelectTrigger>
             <SelectContent>
@@ -76,7 +93,7 @@ export default function EventFilters({ sorts = UPCOMING_SORTS, showViewToggle = 
             </SelectContent>
           </Select>
           <Select value={params.get("sort") ?? defaultSort} onValueChange={(value) => update({ sort: value === defaultSort ? null : value })}>
-            <SelectTrigger className="h-11 min-w-40" aria-label="Sort">
+            <SelectTrigger className="w-full data-[size=default]:h-11 sm:w-44" aria-label="Sort">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -93,7 +110,7 @@ export default function EventFilters({ sorts = UPCOMING_SORTS, showViewToggle = 
               variant="outline"
               value={view}
               onValueChange={(value) => value && update({ view: value === "map" ? "map" : null })}
-              className="col-span-2 h-11"
+              className="h-11"
             >
               <ToggleGroupItem value="list" aria-label="List view" className="h-11 px-4">
                 <LayoutGrid /> List
@@ -106,27 +123,8 @@ export default function EventFilters({ sorts = UPCOMING_SORTS, showViewToggle = 
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
-        {EVENT_TYPES.map((option) => {
-          const { icon: Icon, color } = TYPE_META[option];
-          const active = type === option;
-          return (
-            <button
-              key={option}
-              type="button"
-              onClick={() => update({ type: active ? null : option })}
-              className={cn(
-                "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm transition",
-                active ? "border-transparent text-white" : "bg-card hover:border-foreground/30",
-              )}
-              style={active ? { backgroundColor: color } : undefined}
-              aria-pressed={active}
-            >
-              <Icon className="size-3.5" style={active ? undefined : { color }} /> {option}
-            </button>
-          );
-        })}
-        {hasFilters && (
+      {hasFilters && (
+        <div className="flex justify-end">
           <Button
             variant="ghost"
             size="sm"
@@ -137,8 +135,8 @@ export default function EventFilters({ sorts = UPCOMING_SORTS, showViewToggle = 
           >
             <X /> Clear filters
           </Button>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }
