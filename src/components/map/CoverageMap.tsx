@@ -4,7 +4,7 @@ import "leaflet/dist/leaflet.css";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import type { Layer, PathOptions } from "leaflet";
 import { useEffect, useState } from "react";
-import { GeoJSON, MapContainer, TileLayer } from "react-leaflet";
+import { GeoJSON, MapContainer } from "react-leaflet";
 import type { CoverageDistrict } from "@/lib/types";
 import { colorFor } from "./coverage-scale";
 
@@ -57,12 +57,8 @@ export default function CoverageMap({ districts, selected, onSelect }: Props) {
       minZoom={6}
       scrollWheelZoom={false}
       style={{ height: 620 }}
-      className="z-0 w-full overflow-hidden rounded-2xl border bg-muted"
+      className="z-0 w-full overflow-hidden rounded-2xl border !bg-card"
     >
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-        url="https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png"
-      />
       {shapes && (
         <GeoJSON
           key={`${selected}-${districts.map((d) => d.count).join("")}`}
