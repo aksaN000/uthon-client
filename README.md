@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Uthon
 
-## Getting Started
+**Uthon** (উঠোন, the courtyard where neighbours gather) is a community service platform for Bangladesh. People create local social-service events such as winter clothes drives, cleanups, tree planting and flood relief, others join them, and everyone can see where help is already going and where it is not.
 
-First, run the development server:
+**Live site:** https://uthon.vercel.app
+**Server repository:** https://github.com/aksaN000/uthon-server
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**Try it without signing up:** the login page has two demo buttons, one for a volunteer and one for an organiser.
+
+| Demo account | Email | Password |
+|---|---|---|
+| Volunteer | demo.volunteer@uthon.app | Volunteer123 |
+| Organiser | demo.organiser@uthon.app | Organiser123 |
+
+## The problem
+
+Volunteer drives in Bangladesh are full of good intentions but poorly coordinated:
+
+- Project Kombol (The Daily Star, 2013) found that "it is not uncommon to see several teams distributing in the same area while neighbouring areas are left out."
+- During the 2024 floods, residents reported that people near the main roads received relief several times while remote villages got nothing.
+- Youth groups organise on Facebook, WhatsApp and Google Forms, which cannot see other groups' plans, cannot cap sign-ups, and keep no record of who actually showed up.
+- Free events lose roughly a third of the people who sign up (PheedLoop event data, vendor figures).
+
+Uthon tackles these three problems: duplicated effort, no-shows, and no proof of service.
+
+## Features
+
+1. **Coverage map.** A map of all 64 districts shaded by upcoming events, filterable by event type and time window, listing the busiest districts and the ones with nothing planned.
+2. **Duplicate warning.** While creating an event, Uthon checks for events of the same type within 5 km in the same week and suggests nearby districts with no coverage.
+3. **Waitlist that fills itself.** Events can have a volunteer limit. When full, people join a waitlist and are promoted automatically, and safely, when someone drops out.
+4. **Commitment loop against no-shows.** Volunteers plan how and when they will travel, add the event to their phone calendar with built-in reminders, and confirm they are still coming 48 hours before. Unconfirmed spots go to the waitlist.
+5. **QR check-in.** Organisers show a QR code that changes every 30 seconds. Volunteers scan it with their phone camera to check in, so attendance is real.
+6. **Verified certificates.** Every attended event earns verified hours and a printable certificate with a public verification link and QR code. Certificates are private unless the volunteer shares them.
+7. **Impact reports and organiser profiles.** After an event, organisers publish what it achieved (items distributed, people reached, photos only with consent). Organiser profiles show attendance and reporting rates, not star ratings.
+8. **Event basics done well.** Search and filters, list and map views, countdowns, spots left, items to bring, a hidden meeting point until you have a spot, editing and deleting your own events, joined events sorted by date, and light and dark themes.
+
+## Tech stack
+
+- Next.js 16 (App Router) with TypeScript
+- Tailwind CSS v4 and shadcn/ui (Radix)
+- react-hook-form and zod for validation
+- BetterAuth with the MongoDB adapter, Google login and the JWT plugin
+- Leaflet and react-leaflet with OpenStreetMap
+- next-themes, sonner, qrcode.react
+- Express API (separate repository) secured with JWT
+
+## How it fits together
+
+```
+Browser ──> Next.js (pages, BetterAuth) ──issues JWT──> Express API ──> MongoDB
+                     │                                       ▲
+                     └──── /api/auth/jwks (public keys) ─────┘
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+BetterAuth stores users and sessions in MongoDB and signs short-lived JWTs. The client sends the token to the Express API, which verifies it against BetterAuth's public keys and takes the user's identity from the token, never from the request body. Owner-only actions like editing or deleting an event are enforced on the server.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Running locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Start the server from the `uthon-server` repository first.
+2. Copy `.env.example` to `.env.local` and fill in the values.
+3. Install and run:
 
-## Learn More
+```bash
+npm install
+npm run demo-users
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+4. Open http://localhost:3000.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Photo credits
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Photos are openly licensed from Wikimedia Commons and credited on the home page gallery. District boundaries are from geoBoundaries (BBS and OCHA, CC BY 3.0 IGO). Map tiles are from OpenStreetMap contributors.
