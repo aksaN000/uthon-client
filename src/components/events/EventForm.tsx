@@ -29,6 +29,7 @@ function defaults(event?: UthonEvent): EventFormValues {
       title: "",
       description: "",
       type: undefined as unknown as EventFormValues["type"],
+      customType: "",
       thumbnail: "",
       division: "Dhaka",
       district: "Dhaka",
@@ -49,6 +50,7 @@ function defaults(event?: UthonEvent): EventFormValues {
     title: event.title,
     description: event.description,
     type: event.type,
+    customType: event.customType ?? "",
     thumbnail: event.thumbnail,
     division: event.location.division,
     district: event.location.district,
@@ -112,9 +114,9 @@ export default function EventForm({ event }: { event?: UthonEvent }) {
 
   const form = useForm<EventFormValues>({ resolver: zodResolver(eventFormSchema), defaultValues: defaults(event) });
   const { control, setValue } = form;
-  const [type, thumbnail, division, lat, lng, date, time, capacity, items] = useWatch({
+  const [type, customType, thumbnail, division, lat, lng, date, time, capacity, items] = useWatch({
     control,
-    name: ["type", "thumbnail", "division", "lat", "lng", "date", "time", "capacity", "itemsToBring"],
+    name: ["type", "customType", "thumbnail", "division", "lat", "lng", "date", "time", "capacity", "itemsToBring"],
   });
 
   const eventDate = date && time ? fromDhakaInputs(date, time).toISOString() : undefined;
@@ -147,6 +149,7 @@ export default function EventForm({ event }: { event?: UthonEvent }) {
       title: values.title,
       description: values.description,
       type: values.type,
+      customType: values.type === "Other" ? values.customType.trim() : null,
       thumbnail: values.thumbnail,
       location: {
         division: values.division,
@@ -201,6 +204,15 @@ export default function EventForm({ event }: { event?: UthonEvent }) {
               />
             )}
           />
+          {type === "Other" && (
+            <TextField
+              control={control}
+              name="customType"
+              label="What kind of event is it?"
+              placeholder="e.g. Animal Welfare, Elderly Care, Road Safety"
+              description="This name is shown on your event instead of Other"
+            />
+          )}
           <TextField
             control={control}
             name="description"
@@ -393,7 +405,7 @@ export default function EventForm({ event }: { event?: UthonEvent }) {
         </FieldGroup>
       </FieldSet>
 
-      <DuplicateWarning type={type} lat={lat} lng={lng} date={eventDate} excludeId={event?._id} />
+      <DuplicateWarning type={type} customType={customType} lat={lat} lng={lng} date={eventDate} excludeId={event?._id} />
 
       <div className="flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:justify-end">
         <Button type="button" variant="outline" onClick={() => router.back()}>

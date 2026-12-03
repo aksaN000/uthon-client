@@ -9,22 +9,25 @@ import type { EventType, NearbyResult } from "@/lib/types";
 
 type Props = {
   type?: EventType;
+  customType?: string;
   lat: number;
   lng: number;
   date?: string;
   excludeId?: string;
 };
 
-export default function DuplicateWarning({ type, lat, lng, date, excludeId }: Props) {
+export default function DuplicateWarning({ type, customType, lat, lng, date, excludeId }: Props) {
   const [result, setResult] = useState<NearbyResult | null>(null);
-  const ready = Boolean(type && date);
+  const custom = type === "Other" ? (customType ?? "").trim() : "";
+  const ready = Boolean(type && date && (type !== "Other" || custom.length >= 3));
 
   useEffect(() => {
-    if (!type || !date) return;
+    if (!type || !date || (type === "Other" && custom.length < 3)) return;
     let active = true;
     const timer = setTimeout(() => {
       const query = new URLSearchParams({ type, lat: String(lat), lng: String(lng), date });
       if (excludeId) query.set("exclude", excludeId);
+      if (custom) query.set("customType", custom);
       apiFetch<NearbyResult>(`/events/nearby?${query}`)
         .then((data) => active && setResult(data))
         .catch(() => active && setResult(null));
@@ -33,7 +36,7 @@ export default function DuplicateWarning({ type, lat, lng, date, excludeId }: Pr
       active = false;
       clearTimeout(timer);
     };
-  }, [type, lat, lng, date, excludeId]);
+  }, [type, custom, lat, lng, date, excludeId]);
 
   if (!ready || !result) return null;
 

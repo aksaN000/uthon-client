@@ -32,6 +32,7 @@ export const eventFormSchema = z.object({
     .min(30, "Description must be at least 30 characters")
     .max(2000, "Description is too long"),
   type: z.enum(EVENT_TYPES, { message: "Choose an event type" }),
+  customType: z.string().trim().max(40, "Keep it under 40 characters"),
   thumbnail: z.url("Enter a valid image URL"),
   division: z.string().min(1, "Choose a division"),
   district: z.string().min(1, "Choose a district"),
@@ -47,6 +48,9 @@ export const eventFormSchema = z.object({
 }).refine((data) => new Date(`${data.date}T${data.time}`).getTime() > Date.now(), {
   message: "The event must be in the future",
   path: ["date"],
+}).refine((data) => data.type !== "Other" || data.customType.trim().length >= 3, {
+  message: "Name the type of event, for example Animal Welfare",
+  path: ["customType"],
 });
 
 export type EventFormValues = z.infer<typeof eventFormSchema>;
