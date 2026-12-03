@@ -8,6 +8,10 @@ const client = new MongoClient(process.env.MONGODB_URI ?? "mongodb://127.0.0.1:2
 const db = client.db(process.env.DB_NAME ?? "uthon");
 const siteUrl = process.env.BETTER_AUTH_URL ?? "http://localhost:3000";
 
+export function connectAuthDb() {
+  return client.connect();
+}
+
 export const auth = betterAuth({
   database: mongodbAdapter(db, { client }),
   emailAndPassword: {
