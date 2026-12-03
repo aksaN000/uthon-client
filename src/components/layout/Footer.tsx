@@ -31,7 +31,7 @@ const SOCIALS = [
 
 export default function Footer() {
   return (
-    <footer className="mt-auto bg-[#1f2a23] text-[#efe7dc] dark:bg-[#0c110e]">
+    <footer className="mt-auto print:hidden bg-[#1f2a23] text-[#efe7dc] dark:bg-[#0c110e]">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           <Link href="/" className="flex items-center gap-2.5">
