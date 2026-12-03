@@ -20,6 +20,14 @@ export function TypeBadge({ type, className }: { type: EventType; className?: st
   );
 }
 
+export function SampleBadge({ className }: { className?: string }) {
+  return (
+    <Badge variant="secondary" className={cn("border-0 bg-background/90 text-foreground backdrop-blur", className)}>
+      Sample event
+    </Badge>
+  );
+}
+
 export function CountdownBadge({ date, className }: { date: string; className?: string }) {
   const now = useNow();
   if (now === null) return null;

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { formatDate, formatTime } from "@/lib/format";
 import type { UthonEvent } from "@/lib/types";
-import { CountdownBadge, SpotsBar, TypeBadge } from "./EventBadges";
+import { CountdownBadge, SampleBadge, SpotsBar, TypeBadge } from "./EventBadges";
 import EventImage from "./EventImage";
 
 export default function EventCard({ event }: { event: UthonEvent }) {
@@ -20,6 +20,7 @@ export default function EventCard({ event }: { event: UthonEvent }) {
           <TypeBadge type={event.type} />
           <CountdownBadge date={event.eventDate} />
         </div>
+        {event.seed && <SampleBadge className="absolute bottom-3 left-3" />}
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-5">

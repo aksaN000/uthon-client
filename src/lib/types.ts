@@ -50,6 +50,7 @@ export type UthonEvent = {
   createdAt: string;
   updatedAt: string;
   distanceMeters?: number;
+  seed?: boolean;
 };
 
 export type ParticipantStatus = "going" | "waitlisted" | "cancelled" | "released";

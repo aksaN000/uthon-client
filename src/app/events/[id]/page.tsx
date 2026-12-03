@@ -2,7 +2,7 @@ import { CalendarDays, CheckCircle2, Clock, MapPin, PackageCheck, Users } from "
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CountdownBadge, SpotsBar, TypeBadge } from "@/components/events/EventBadges";
+import { CountdownBadge, SampleBadge, SpotsBar, TypeBadge } from "@/components/events/EventBadges";
 import EventImage from "@/components/events/EventImage";
 import JoinPanel from "@/components/events/JoinPanel";
 import ImpactReport from "@/components/events/ImpactReport";
@@ -50,6 +50,7 @@ export default async function EventPage({ params }: PageProps<"/events/[id]">) {
         <div className="absolute left-4 top-4 flex gap-2">
           <TypeBadge type={event.type} className="text-sm" />
           <CountdownBadge date={event.eventDate} className="text-sm" />
+          {event.seed && <SampleBadge className="text-sm" />}
         </div>
       </div>
 
@@ -69,6 +70,12 @@ export default async function EventPage({ params }: PageProps<"/events/[id]">) {
               Organised by <span className="font-semibold">{event.organizer.name}</span>
             </span>
           </Link>
+
+          {event.seed && (
+            <p className="mt-5 rounded-xl border border-dashed bg-muted/50 px-4 py-3 text-sm text-muted-foreground">
+              This is a sample event so you can try Uthon. It is not a real drive, and sample events are refreshed every day.
+            </p>
+          )}
 
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
             <Info icon={CalendarDays} label="Date" value={formatDate(event.eventDate, { weekday: "long" })} />
