@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Award,
   CalendarPlus,
   CheckCircle2,
   Hourglass,
@@ -104,31 +105,66 @@ export default function JoinPanel({ event }: { event: UthonEvent }) {
 
   if (isPending || now === null) return <Skeleton className="h-56 w-full rounded-2xl" />;
 
-  if (ended) {
-    return (
-      <Panel>
-        <p className="font-heading text-xl font-semibold">This event has ended</p>
-        <p className="text-sm text-muted-foreground">
-          {event.report ? "The organiser has published what it achieved." : "Thank you to everyone who came."} Find your next one in upcoming events.
-        </p>
-        <Button asChild className="w-full">
-          <Link href="/events">Browse upcoming events</Link>
-        </Button>
-        <Button asChild variant="outline" className="w-full">
-          <Link href="/events/past">See other past events</Link>
-        </Button>
-      </Panel>
-    );
-  }
-
   if (started) {
+    if (session && !status) return <Skeleton className="h-56 w-full rounded-2xl" />;
+    const organiser = Boolean(status?.isOrganizer);
+    const mine = status?.participant;
+    const certificate = mine?.attended ? mine.certificateCode : null;
+
+    let message: string;
+    if (organiser) {
+      message = !ended
+        ? "Open the check-in screen so volunteers can scan in as they arrive."
+        : event.report
+          ? "Your impact report is published. Thank you for organising."
+          : "Check the attendance list and publish your impact report so everyone can see what this event achieved.";
+    } else if (certificate) {
+      message = "You checked in. Your verified hours and certificate are ready.";
+    } else if (!ended && mine?.status === "going") {
+      message = "Scan the organiser's QR code at the event to check in.";
+    } else if (ended) {
+      message = event.report ? "The organiser has published what it achieved." : "Thank you to everyone who came.";
+    } else {
+      message = "Joining is closed. Browse other upcoming events to find your next one.";
+    }
+
     return (
       <Panel>
-        <p className="font-heading text-xl font-semibold">This event has started</p>
-        <p className="text-sm text-muted-foreground">Joining is closed. Browse other upcoming events to find your next one.</p>
-        <Button asChild variant="outline" className="w-full">
-          <Link href="/events">Browse upcoming events</Link>
-        </Button>
+        <p className="font-heading text-xl font-semibold">{ended ? "This event has ended" : "This event has started"}</p>
+        <p className="text-sm text-muted-foreground">{message}</p>
+        <div className="grid gap-2">
+          {organiser && (
+            <Button asChild>
+              <Link href={`/dashboard/manage/${event._id}`}>
+                <LayoutDashboard /> Attendees and report
+              </Link>
+            </Button>
+          )}
+          {organiser && !ended && (
+            <Button asChild variant="outline">
+              <Link href={`/dashboard/manage/${event._id}/check-in`}>
+                <QrCode /> Open check-in screen
+              </Link>
+            </Button>
+          )}
+          {certificate && (
+            <Button asChild>
+              <Link href={`/certificates/${certificate}`}>
+                <Award /> View my certificate
+              </Link>
+            </Button>
+          )}
+          {!organiser && (
+            <Button asChild variant="outline">
+              <Link href="/events">Browse upcoming events</Link>
+            </Button>
+          )}
+          {ended && (
+            <Button asChild variant="outline">
+              <Link href="/events/past">See other past events</Link>
+            </Button>
+          )}
+        </div>
       </Panel>
     );
   }
