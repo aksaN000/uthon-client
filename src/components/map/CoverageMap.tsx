@@ -4,10 +4,9 @@ import "leaflet/dist/leaflet.css";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import type { Layer, PathOptions } from "leaflet";
 import { useEffect, useState } from "react";
-import { GeoJSON, MapContainer } from "react-leaflet";
+import { GeoJSON, MapContainer, TileLayer } from "react-leaflet";
 import type { CoverageDistrict } from "@/lib/types";
 import { colorFor } from "./coverage-scale";
-import { OsmTiles } from "./EventsMap";
 
 type Props = {
   districts: CoverageDistrict[];
@@ -33,11 +32,12 @@ export default function CoverageMap({ districts, selected, onSelect }: Props) {
   const style = (feature?: Feature<Geometry, { name: string }>): PathOptions => {
     const name = feature?.properties.name ?? "";
     const isSelected = name === selected;
+    const count = counts.get(name) ?? 0;
     return {
-      fillColor: colorFor(counts.get(name) ?? 0),
-      fillOpacity: 0.85,
-      color: isSelected ? "#1f2a23" : "#ffffff",
-      weight: isSelected ? 3 : 1,
+      fillColor: colorFor(count),
+      fillOpacity: count === 0 ? 0.7 : 0.9,
+      color: isSelected ? "#1f2a23" : "#a8998a",
+      weight: isSelected ? 3 : 0.8,
     };
   };
 
@@ -59,7 +59,10 @@ export default function CoverageMap({ districts, selected, onSelect }: Props) {
       style={{ height: 620 }}
       className="z-0 w-full overflow-hidden rounded-2xl border bg-muted"
     >
-      <OsmTiles />
+      <TileLayer
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+        url="https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png"
+      />
       {shapes && (
         <GeoJSON
           key={`${selected}-${districts.map((d) => d.count).join("")}`}

@@ -1,5 +1,5 @@
 export const SCALE = [
-  { min: 0, color: "#f2ebe1", label: "None" },
+  { min: 0, color: "#ebe4da", label: "None" },
   { min: 1, color: "#f6c9a8", label: "1" },
   { min: 2, color: "#e8925f", label: "2-3" },
   { min: 4, color: "#c2502a", label: "4-6" },
