@@ -3,6 +3,7 @@
 import "leaflet/dist/leaflet.css";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import type { Layer, PathOptions } from "leaflet";
+import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { GeoJSON, MapContainer } from "react-leaflet";
 import type { CoverageDistrict } from "@/lib/types";
@@ -16,6 +17,7 @@ type Props = {
 
 export default function CoverageMap({ districts, selected, onSelect }: Props) {
   const [shapes, setShapes] = useState<FeatureCollection | null>(null);
+  const dark = useTheme().resolvedTheme === "dark";
 
   useEffect(() => {
     let active = true;
@@ -34,9 +36,9 @@ export default function CoverageMap({ districts, selected, onSelect }: Props) {
     const isSelected = name === selected;
     const count = counts.get(name) ?? 0;
     return {
-      fillColor: colorFor(count),
+      fillColor: colorFor(count, dark),
       fillOpacity: count === 0 ? 0.7 : 0.9,
-      color: isSelected ? "#1f2a23" : "#a8998a",
+      color: isSelected ? (dark ? "#fbf7f1" : "#1f2a23") : dark ? "#55615a" : "#a8998a",
       weight: isSelected ? 3 : 0.8,
     };
   };
@@ -60,7 +62,7 @@ export default function CoverageMap({ districts, selected, onSelect }: Props) {
     >
       {shapes && (
         <GeoJSON
-          key={`${selected}-${districts.map((d) => d.count).join("")}`}
+          key={`${selected}-${dark}-${districts.map((d) => d.count).join("")}`}
           data={shapes}
           style={style as (feature?: Feature) => PathOptions}
           onEachFeature={onEachFeature as (feature: Feature, layer: Layer) => void}

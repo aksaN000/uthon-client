@@ -87,9 +87,9 @@ export default function CoverageExplorer() {
           {data ? <CoverageMap districts={data.districts} selected={selected} onSelect={setSelected} /> : <Skeleton className="h-[620px] w-full rounded-2xl" />}
           <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
             <span>Upcoming events per district:</span>
-            {SCALE.map((step) => (
+            {SCALE.map((step, i) => (
               <span key={step.label} className="inline-flex items-center gap-1.5">
-                <span className="size-3 rounded-sm border" style={{ backgroundColor: step.color }} /> {step.label}
+                <span className="size-3 rounded-sm border" style={{ backgroundColor: `var(--coverage-${i})` }} /> {step.label}
               </span>
             ))}
           </div>

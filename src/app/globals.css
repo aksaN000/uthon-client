@@ -71,6 +71,11 @@
   --input: #e2d6c7;
   --ring: #c2502a;
   --leaf: #3f7d4f;
+  --coverage-0: #ebe4da;
+  --coverage-1: #f6c9a8;
+  --coverage-2: #e8925f;
+  --coverage-3: #c2502a;
+  --coverage-4: #7a2e14;
   --leaf-foreground: #ffffff;
   --marigold: #e0a43a;
   --chart-1: #c2502a;
@@ -109,6 +114,11 @@
   --input: rgb(255 255 255 / 14%);
   --ring: #e2734c;
   --leaf: #6fb07f;
+  --coverage-0: #2b3530;
+  --coverage-1: #5e3a29;
+  --coverage-2: #9c4a2a;
+  --coverage-3: #e2734c;
+  --coverage-4: #f6b48e;
   --leaf-foreground: #0f1a13;
   --marigold: #f0bd5c;
   --chart-1: #e2734c;
