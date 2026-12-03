@@ -5,6 +5,7 @@ import Gallery from "@/components/home/Gallery";
 import Hero from "@/components/home/Hero";
 import ImpactStats from "@/components/home/ImpactStats";
 import Newsletter from "@/components/home/Newsletter";
+import RecentImpact from "@/components/home/RecentImpact";
 import UpcomingEvents from "@/components/home/UpcomingEvents";
 import WhyUthon from "@/components/home/WhyUthon";
 import SectionHeading from "@/components/SectionHeading";
@@ -39,6 +40,9 @@ export default function Home() {
             <ImpactStats />
           </Suspense>
         </div>
+        <Suspense fallback={<EventGridSkeleton count={3} />}>
+          <RecentImpact />
+        </Suspense>
       </section>
 
       <Gallery />
