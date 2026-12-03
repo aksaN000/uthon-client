@@ -34,15 +34,21 @@ export default async function VerifyCodePage({ params }: PageProps<"/verify/[cod
   }
 
   const { event } = certificate;
+  const organiser = certificate.role === "organiser";
   const rows = [
-    ["Volunteer", certificate.volunteer],
+    [organiser ? "Name" : "Volunteer", certificate.volunteer],
+    ["Role", organiser ? "Organiser" : "Volunteer"],
     ["Event", event.title],
     ["Type", typeLabel(event)],
     ["Where", `${event.area}, ${event.district}`],
     ["Date", formatDate(event.eventDate)],
     ["Verified hours", hoursLabel(event.hours)],
-    ["Organiser", event.organizer],
-    ["Checked in at", `${formatTime(certificate.checkedInAt)}, ${formatDate(certificate.checkedInAt)}`],
+    ...(organiser
+      ? [["Volunteers checked in", String(certificate.volunteersCheckedIn ?? 0)]]
+      : [
+          ["Organiser", event.organizer],
+          ["Checked in at", `${formatTime(certificate.checkedInAt!)}, ${formatDate(certificate.checkedInAt!)}`],
+        ]),
   ];
 
   return (
@@ -52,7 +58,9 @@ export default async function VerifyCodePage({ params }: PageProps<"/verify/[cod
           <BadgeCheck className="size-7" /> Genuine Uthon certificate
         </p>
         <p className="mt-2 text-muted-foreground">
-          This certificate was issued when the volunteer checked in at the event with the organiser&apos;s live QR code.
+          {organiser
+            ? "This certificate was issued to the organiser after the event ended and volunteers had checked in with its live QR code."
+            : "This certificate was issued when the volunteer checked in at the event with the organiser's live QR code."}
         </p>
         <dl className="mt-8 divide-y">
           {rows.map(([label, value]) => (

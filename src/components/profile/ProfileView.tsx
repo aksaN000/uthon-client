@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { initials } from "@/components/layout/UserMenu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useSession } from "@/lib/auth-client";
@@ -63,7 +64,11 @@ export default function ProfileView() {
         <>
           <section className="grid gap-4 sm:grid-cols-3">
             <Stat icon={Clock} value={hoursLabel(impact.verifiedHours)} label="Verified service" />
-            <Stat icon={ShieldCheck} value={String(impact.eventsAttended)} label="Events attended" />
+            <Stat
+              icon={ShieldCheck}
+              value={String(impact.eventsAttended + impact.eventsOrganised)}
+              label={impact.eventsOrganised > 0 ? `Events (${impact.eventsOrganised} organised)` : "Events attended"}
+            />
             <Stat icon={MapPin} value={String(impact.districts.length)} label="Districts helped" />
           </section>
 
@@ -127,7 +132,10 @@ export default function ProfileView() {
             </div>
             {impact.certificates.length === 0 ? (
               <div className="mt-6 rounded-2xl border border-dashed p-8 text-center">
-                <p className="text-muted-foreground">No certificates yet. They appear here after you check in at an event.</p>
+                <p className="text-muted-foreground">
+                  No certificates yet. They appear here after you check in at an event, or after an event you organised ends with
+                  volunteers checked in.
+                </p>
                 <Button asChild variant="outline" className="mt-4">
                   <Link href="/events">Find an event</Link>
                 </Button>
@@ -138,7 +146,14 @@ export default function ProfileView() {
                   <li key={cert.code} className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center">
                     <Award className="size-8 shrink-0 text-primary" />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-medium">{cert.title}</p>
+                      <p className="flex items-center gap-2 font-medium">
+                        <span className="truncate">{cert.title}</span>
+                        {cert.role === "organiser" && (
+                          <Badge variant="secondary" className="shrink-0">
+                            Organiser
+                          </Badge>
+                        )}
+                      </p>
                       <p className="text-sm text-muted-foreground">
                         {formatDate(cert.eventDate)} · {cert.district} · {hoursLabel(cert.hours)}
                       </p>

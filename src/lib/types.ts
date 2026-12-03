@@ -131,14 +131,18 @@ export type Stats = {
   verifiedHours: number;
 };
 
+export type CertificateRole = "volunteer" | "organiser";
+
 export type Impact = {
   eventsAttended: number;
+  eventsOrganised: number;
   verifiedHours: number;
   hoursByType: Record<string, number>;
   districts: string[];
   badges: { id: string; label: string; earned: boolean }[];
   certificates: {
     code: string;
+    role: CertificateRole;
     eventId: string;
     title: string;
     type: EventType;
@@ -151,8 +155,10 @@ export type Impact = {
 
 export type Certificate = {
   code: string;
+  role: CertificateRole;
   volunteer: string;
-  checkedInAt: string;
+  checkedInAt: string | null;
+  volunteersCheckedIn: number | null;
   event: {
     id: string;
     title: string;
