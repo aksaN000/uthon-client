@@ -72,7 +72,7 @@ npm run dev
 
 ## About the data
 
-- **Events are samples.** The events you see when you first open the site are invented so the platform can be tried out. Their places, district names and coordinates are real, but the organiser groups, volunteers and numbers are not. Sample events are labelled on every card and event page. Events created by real users are never touched.
+- **Events are samples.** The events you see when you first open the site are invented so the platform can be tried out. Their places, district names and coordinates are real, but the organiser groups, volunteers and numbers are not. Sample events are labelled on every card and event page. Events created by real users are never touched, but sign-ups, check-ins and certificates on sample events are cleared when the samples refresh.
 - **Sample events refresh every day.** A Vercel cron job calls the API at 3:00 am Bangladesh time and rebuilds the sample events relative to that day. This keeps around 30 upcoming events and a few past ones with impact reports. One sample event, the Tejgaon community kitchen, starts at 2:00 pm every day so the QR check-in can be tried live.
 - **Districts are real.** The 64 districts, their divisions and boundaries come from geoBoundaries (BBS and OCHA). Each district's default map pin is checked to fall inside its own boundary.
 - **Problem statistics are from published sources:** the PheedLoop Event Data Lab (median no-show rate of 28% for free events), Prothom Alo and Dhaka Tribune reporting on uneven flood relief in Feni in 2024, and The Daily Star on Project Kombol.
