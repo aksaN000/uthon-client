@@ -1,43 +1,29 @@
 import { CalendarCheck, Clock, HandHeart, History, UserCheck } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
+import EventFilters, { PAST_SORTS } from "@/components/events/EventFilters";
 import PastEventCard from "@/components/events/PastEventCard";
 import { EventGridSkeleton } from "@/components/events/EventSkeletons";
 import PageHeader from "@/components/PageHeader";
+import { Skeleton } from "@/components/ui/skeleton";
 import { apiFetch } from "@/lib/api";
-import { EVENT_TYPES, type EventType, type PastEvents } from "@/lib/types";
-import { cn } from "@/lib/utils";
+import { EVENT_TYPES, type PastEvents } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Past events",
   description: "Completed community service events in Bangladesh and what each one achieved.",
 };
 
-function TypeFilter({ active }: { active?: EventType }) {
-  const chip = (label: string, href: string, on: boolean) => (
-    <Link
-      key={label}
-      href={href}
-      scroll={false}
-      className={cn(
-        "rounded-full border px-4 py-1.5 text-sm font-medium transition-colors",
-        on ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary",
-      )}
-    >
-      {label}
-    </Link>
-  );
-  return (
-    <div className="flex flex-wrap gap-2">
-      {chip("All types", "/events/past", !active)}
-      {EVENT_TYPES.map((type) => chip(type, `/events/past?type=${encodeURIComponent(type)}`, active === type))}
-    </div>
-  );
-}
+type Params = { search?: string; type?: string; division?: string; sort?: string };
 
-async function Results({ type }: { type?: EventType }) {
-  const data = await apiFetch<PastEvents>(`/events/past${type ? `?type=${encodeURIComponent(type)}` : ""}`).catch(() => null);
+async function Results({ params }: { params: Params }) {
+  const query = new URLSearchParams();
+  for (const key of ["search", "type", "division", "sort"] as const) {
+    if (params[key]) query.set(key, params[key]!);
+  }
+  const type = EVENT_TYPES.find((t) => t === params.type);
+  const filtered = Boolean(params.search || params.type || params.division);
+  const data = await apiFetch<PastEvents>(`/events/past?${query.toString()}`).catch(() => null);
 
   if (!data) {
     return <p className="rounded-2xl border border-dashed p-10 text-center text-muted-foreground">Past events could not be loaded. Please try again.</p>;
@@ -48,8 +34,12 @@ async function Results({ type }: { type?: EventType }) {
     return (
       <div className="flex flex-col items-center rounded-2xl border border-dashed p-14 text-center">
         <History className="size-10 text-muted-foreground" />
-        <p className="mt-4 text-lg font-medium">No completed {type ? type.toLowerCase() : ""} events yet</p>
-        <p className="mt-1 text-muted-foreground">Once an event ends, it shows up here with its impact report.</p>
+        <p className="mt-4 text-lg font-medium">
+          {filtered ? "No past events match these filters" : `No completed ${type ? type.toLowerCase() : ""} events yet`}
+        </p>
+        <p className="mt-1 text-muted-foreground">
+          {filtered ? "Try another search, type or division, or clear the filters." : "Once an event ends, it shows up here with its impact report."}
+        </p>
       </div>
     );
   }
@@ -103,8 +93,7 @@ async function Results({ type }: { type?: EventType }) {
 }
 
 export default async function PastEventsPage({ searchParams }: PageProps<"/events/past">) {
-  const params = await searchParams;
-  const type = EVENT_TYPES.find((t) => t === params.type);
+  const params = (await searchParams) as Params;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
@@ -114,11 +103,13 @@ export default async function PastEventsPage({ searchParams }: PageProps<"/event
         description="Every completed event, how many volunteers actually came, and what the organiser reported afterwards."
       />
       <div className="mt-8">
-        <TypeFilter active={type} />
+        <Suspense fallback={<Skeleton className="h-28 w-full rounded-2xl" />}>
+          <EventFilters sorts={PAST_SORTS} showViewToggle={false} />
+        </Suspense>
       </div>
       <div className="mt-8">
-        <Suspense key={type ?? "all"} fallback={<EventGridSkeleton />}>
-          <Results type={type} />
+        <Suspense key={JSON.stringify(params)} fallback={<EventGridSkeleton />}>
+          <Results params={params} />
         </Suspense>
       </div>
     </div>

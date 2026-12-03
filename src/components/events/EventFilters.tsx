@@ -14,7 +14,24 @@ import { cn } from "@/lib/utils";
 
 const ALL = "all";
 
-export default function EventFilters() {
+const UPCOMING_SORTS = [
+  { value: "soonest", label: "Soonest first" },
+  { value: "latest", label: "Latest first" },
+  { value: "newest", label: "Newly added" },
+];
+
+export const PAST_SORTS = [
+  { value: "recent", label: "Most recent" },
+  { value: "oldest", label: "Oldest first" },
+];
+
+type Props = {
+  sorts?: { value: string; label: string }[];
+  showViewToggle?: boolean;
+};
+
+export default function EventFilters({ sorts = UPCOMING_SORTS, showViewToggle = true }: Props) {
+  const defaultSort = sorts[0].value;
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -48,7 +65,7 @@ export default function EventFilters() {
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by title, area or district"
+            placeholder="Search by title, type, area or district"
             className="h-11 pl-10"
             aria-label="Search events"
           />
@@ -67,30 +84,34 @@ export default function EventFilters() {
               ))}
             </SelectContent>
           </Select>
-          <Select value={params.get("sort") ?? "soonest"} onValueChange={(value) => update({ sort: value === "soonest" ? null : value })}>
+          <Select value={params.get("sort") ?? defaultSort} onValueChange={(value) => update({ sort: value === defaultSort ? null : value })}>
             <SelectTrigger className="h-11 min-w-40" aria-label="Sort">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="soonest">Soonest first</SelectItem>
-              <SelectItem value="latest">Latest first</SelectItem>
-              <SelectItem value="newest">Newly added</SelectItem>
+              {sorts.map((sort) => (
+                <SelectItem key={sort.value} value={sort.value}>
+                  {sort.label}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
-          <ToggleGroup
-            type="single"
-            variant="outline"
-            value={view}
-            onValueChange={(value) => value && update({ view: value === "map" ? "map" : null })}
-            className="col-span-2 h-11"
-          >
-            <ToggleGroupItem value="list" aria-label="List view" className="h-11 px-4">
-              <LayoutGrid /> List
-            </ToggleGroupItem>
-            <ToggleGroupItem value="map" aria-label="Map view" className="h-11 px-4">
-              <Map /> Map
-            </ToggleGroupItem>
-          </ToggleGroup>
+          {showViewToggle && (
+            <ToggleGroup
+              type="single"
+              variant="outline"
+              value={view}
+              onValueChange={(value) => value && update({ view: value === "map" ? "map" : null })}
+              className="col-span-2 h-11"
+            >
+              <ToggleGroupItem value="list" aria-label="List view" className="h-11 px-4">
+                <LayoutGrid /> List
+              </ToggleGroupItem>
+              <ToggleGroupItem value="map" aria-label="Map view" className="h-11 px-4">
+                <Map /> Map
+              </ToggleGroupItem>
+            </ToggleGroup>
+          )}
         </div>
       </div>
 
