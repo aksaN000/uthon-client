@@ -1,13 +1,15 @@
 "use client";
 
-import { Award, CheckCircle2, XCircle } from "lucide-react";
+import { Award, CheckCircle2, LayoutDashboard, QrCode, XCircle } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { sendJson } from "@/lib/use-api";
 
-type Result = { ok: true; message: string; certificateCode?: string } | { ok: false; message: string };
+type Result =
+  | { ok: true; message: string; certificateCode?: string; organiser?: boolean }
+  | { ok: false; message: string };
 
 export default function CheckInLanding({ eventId, token }: { eventId: string; token: string }) {
   const [result, setResult] = useState<Result | null>(null);
@@ -16,7 +18,7 @@ export default function CheckInLanding({ eventId, token }: { eventId: string; to
   useEffect(() => {
     if (sent.current) return;
     sent.current = true;
-    sendJson<{ message: string; certificateCode?: string }>(`/events/${eventId}/check-in`, "POST", { token })
+    sendJson<{ message: string; certificateCode?: string; organiser?: boolean }>(`/events/${eventId}/check-in`, "POST", { token })
       .then((data) => setResult({ ok: true, ...data }))
       .catch((error: Error) => setResult({ ok: false, message: error.message }));
   }, [eventId, token]);
@@ -27,6 +29,31 @@ export default function CheckInLanding({ eventId, token }: { eventId: string; to
         <Skeleton className="mx-auto size-20 rounded-full" />
         <Skeleton className="mx-auto h-8 w-2/3" />
         <p className="text-muted-foreground">Checking you in...</p>
+      </div>
+    );
+  }
+
+  if (result.ok && result.organiser) {
+    return (
+      <div className="mx-auto max-w-md px-4 py-20 text-center">
+        <QrCode className="mx-auto size-20 text-primary" />
+        <h1 className="mt-6 text-3xl font-semibold">{result.message}</h1>
+        <p className="mt-3 text-muted-foreground">
+          Organisers run check-in rather than scan in. Keep the check-in screen open so your volunteers can scan it as they
+          arrive, and mark anyone who could not scan from the attendee list.
+        </p>
+        <div className="mt-8 grid gap-3">
+          <Button asChild size="lg">
+            <Link href={`/dashboard/manage/${eventId}/check-in`}>
+              <QrCode /> Open check-in screen
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="lg">
+            <Link href={`/dashboard/manage/${eventId}`}>
+              <LayoutDashboard /> Attendees and report
+            </Link>
+          </Button>
+        </div>
       </div>
     );
   }
