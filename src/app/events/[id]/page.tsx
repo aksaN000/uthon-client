@@ -10,7 +10,11 @@ import { EventsMap } from "@/components/map";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ApiError, apiFetch } from "@/lib/api";
 import { formatDate, formatTime, hoursLabel } from "@/lib/format";
-import type { UthonEvent } from "@/lib/types";
+import type { PhotoCredit, UthonEvent } from "@/lib/types";
+
+function hasEnded(event: UthonEvent) {
+  return new Date(event.eventDate).getTime() + event.durationHours * 3600e3 <= Date.now();
+}
 
 async function getEvent(id: string) {
   try {
@@ -35,6 +39,7 @@ export default async function EventPage({ params }: PageProps<"/events/[id]">) {
   const { id } = await params;
   const event = await getEvent(id);
   const end = new Date(new Date(event.eventDate).getTime() + event.durationHours * 3600e3);
+  const ended = hasEnded(event);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
@@ -105,6 +110,12 @@ export default async function EventPage({ params }: PageProps<"/events/[id]">) {
 
           {event.report && <ImpactReport report={event.report} />}
 
+          {ended && !event.report && (
+            <p className="mt-10 rounded-2xl border border-dashed p-6 text-muted-foreground">
+              This event has ended. The organiser has not published an impact report yet.
+            </p>
+          )}
+
           <section className="mt-10">
             <h2 className="text-2xl font-semibold">Where</h2>
             <p className="mt-2 text-muted-foreground">
@@ -114,15 +125,21 @@ export default async function EventPage({ params }: PageProps<"/events/[id]">) {
               <EventsMap events={[event]} height={320} />
             </div>
           </section>
+
+          {event.photoCredits && event.photoCredits.length > 0 && <PhotoCredits credits={event.photoCredits} />}
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-2xl border bg-card p-6 shadow-sm">
             <p className="flex items-center gap-2 text-sm font-semibold">
-              <Users className="size-4 text-primary" /> Volunteers
+              <Users className="size-4 text-primary" /> {ended ? "Attendance" : "Volunteers"}
             </p>
             <div className="mt-3">
-              <SpotsBar going={event.counts.going} capacity={event.capacity} waitlisted={event.counts.waitlisted} />
+              {ended ? (
+                <Attendance attended={event.counts.attended} going={event.counts.going} />
+              ) : (
+                <SpotsBar going={event.counts.going} capacity={event.capacity} waitlisted={event.counts.waitlisted} />
+              )}
             </div>
           </div>
           <JoinPanel event={event} />
@@ -140,5 +157,37 @@ function Info({ icon: Icon, label, value }: { icon: typeof MapPin; label: string
       </p>
       <p className="mt-2 font-medium leading-snug">{value}</p>
     </div>
+  );
+}
+
+function Attendance({ attended, going }: { attended: number; going: number }) {
+  const percent = going > 0 ? Math.round((attended / going) * 100) : 0;
+  return (
+    <div className="space-y-1.5">
+      <div className="h-1.5 overflow-hidden rounded-full bg-muted">
+        <div className="h-full rounded-full bg-leaf" style={{ width: `${percent}%` }} />
+      </div>
+      <p className="text-xs text-muted-foreground">
+        <span className="font-medium text-foreground">{attended} of {going}</span> volunteers checked in ({percent}%)
+      </p>
+    </div>
+  );
+}
+
+function PhotoCredits({ credits }: { credits: PhotoCredit[] }) {
+  return (
+    <section className="mt-10 border-t pt-6 text-xs text-muted-foreground">
+      <h2 className="font-semibold uppercase tracking-widest">Photo credits</h2>
+      <ul className="mt-2 space-y-1">
+        {credits.map((credit) => (
+          <li key={credit.source}>
+            <a href={credit.source} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-foreground">
+              {credit.author}
+            </a>
+            , {credit.license}, via Wikimedia Commons
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

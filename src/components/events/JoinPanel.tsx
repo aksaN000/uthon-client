@@ -49,6 +49,7 @@ export default function JoinPanel({ event }: { event: UthonEvent }) {
 
   const now = useNow();
   const started = now !== null && new Date(event.eventDate).getTime() <= now;
+  const ended = now !== null && new Date(event.eventDate).getTime() + event.durationHours * 3600e3 <= now;
   const full = event.capacity !== null && event.counts.going >= event.capacity;
 
   useEffect(() => {
@@ -102,6 +103,23 @@ export default function JoinPanel({ event }: { event: UthonEvent }) {
   };
 
   if (isPending || now === null) return <Skeleton className="h-56 w-full rounded-2xl" />;
+
+  if (ended) {
+    return (
+      <Panel>
+        <p className="font-heading text-xl font-semibold">This event has ended</p>
+        <p className="text-sm text-muted-foreground">
+          {event.report ? "The organiser has published what it achieved." : "Thank you to everyone who came."} Find your next one in upcoming events.
+        </p>
+        <Button asChild className="w-full">
+          <Link href="/events">Browse upcoming events</Link>
+        </Button>
+        <Button asChild variant="outline" className="w-full">
+          <Link href="/events/past">See other past events</Link>
+        </Button>
+      </Panel>
+    );
+  }
 
   if (started) {
     return (
