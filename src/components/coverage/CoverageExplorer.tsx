@@ -4,7 +4,7 @@ import { ArrowRight, MapPinOff, TrendingUp } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CoverageMap } from "@/components/map";
-import { SCALE } from "@/components/map/CoverageMap";
+import { SCALE } from "@/components/map/coverage-scale";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
