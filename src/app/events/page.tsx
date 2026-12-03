@@ -7,6 +7,7 @@ import { EventGridSkeleton } from "@/components/events/EventSkeletons";
 import { EventsMap } from "@/components/map";
 import { Skeleton } from "@/components/ui/skeleton";
 import { apiFetch } from "@/lib/api";
+import { cleanEventQuery, type EventQueryParams } from "@/lib/event-query";
 import type { UthonEvent } from "@/lib/types";
 
 export const metadata: Metadata = {
@@ -14,13 +15,10 @@ export const metadata: Metadata = {
   description: "Community service events coming up across Bangladesh. Join one near you.",
 };
 
-type Params = { search?: string; type?: string; division?: string; sort?: string; view?: string };
+type Params = EventQueryParams & { view?: string };
 
 async function Results({ params }: { params: Params }) {
-  const query = new URLSearchParams();
-  for (const key of ["search", "type", "division", "sort"] as const) {
-    if (params[key]) query.set(key, params[key]!);
-  }
+  const query = cleanEventQuery(params, ["soonest", "latest", "newest"]);
   const events = await apiFetch<UthonEvent[]>(`/events?${query.toString()}`).catch(() => null);
 
   if (!events) {

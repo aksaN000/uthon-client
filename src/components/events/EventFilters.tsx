@@ -40,6 +40,7 @@ export default function EventFilters({ sorts = UPCOMING_SORTS, showViewToggle = 
 
   const update = (changes: Record<string, string | null>) => {
     const next = new URLSearchParams(params.toString());
+    next.delete("limit");
     for (const [key, value] of Object.entries(changes)) {
       if (value === null || value === "" || value === ALL) next.delete(key);
       else next.set(key, value);

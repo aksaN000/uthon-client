@@ -1,29 +1,33 @@
 import { CalendarCheck, Clock, HandHeart, History, UserCheck } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import EventFilters, { PAST_SORTS } from "@/components/events/EventFilters";
 import PastEventCard from "@/components/events/PastEventCard";
 import { EventGridSkeleton } from "@/components/events/EventSkeletons";
 import PageHeader from "@/components/PageHeader";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { apiFetch } from "@/lib/api";
-import { EVENT_TYPES, type PastEvents } from "@/lib/types";
+import { cleanEventQuery, type EventQueryParams, MAX_PAST, PAGE_SIZE, pastLimit } from "@/lib/event-query";
+import type { PastEvents } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Past events",
   description: "Completed community service events in Bangladesh and what each one achieved.",
 };
 
-type Params = { search?: string; type?: string; division?: string; sort?: string };
+function moreQuery(query: URLSearchParams, limit: number) {
+  const next = new URLSearchParams(query);
+  next.set("limit", String(limit + PAGE_SIZE));
+  return next.toString();
+}
 
-async function Results({ params }: { params: Params }) {
-  const query = new URLSearchParams();
-  for (const key of ["search", "type", "division", "sort"] as const) {
-    if (params[key]) query.set(key, params[key]!);
-  }
-  const type = EVENT_TYPES.find((t) => t === params.type);
-  const filtered = Boolean(params.search || params.type || params.division);
-  const data = await apiFetch<PastEvents>(`/events/past?${query.toString()}`).catch(() => null);
+async function Results({ params }: { params: EventQueryParams }) {
+  const query = cleanEventQuery(params, PAST_SORTS.map((sort) => sort.value));
+  const filtered = query.has("search") || query.has("type") || query.has("division");
+  const limit = pastLimit(params.limit);
+  const data = await apiFetch<PastEvents>(`/events/past?${query.toString()}&limit=${limit}`).catch(() => null);
 
   if (!data) {
     return <p className="rounded-2xl border border-dashed p-10 text-center text-muted-foreground">Past events could not be loaded. Please try again.</p>;
@@ -35,7 +39,7 @@ async function Results({ params }: { params: Params }) {
       <div className="flex flex-col items-center rounded-2xl border border-dashed p-14 text-center">
         <History className="size-10 text-muted-foreground" />
         <p className="mt-4 text-lg font-medium">
-          {filtered ? "No past events match these filters" : `No completed ${type ? type.toLowerCase() : ""} events yet`}
+          {filtered ? "No past events match these filters" : "No completed events yet"}
         </p>
         <p className="mt-1 text-muted-foreground">
           {filtered ? "Try another search, type or division, or clear the filters." : "Once an event ends, it shows up here with its impact report."}
@@ -88,12 +92,25 @@ async function Results({ params }: { params: Params }) {
           <PastEventCard key={event._id} event={event} />
         ))}
       </div>
+
+      {events.length < summary.eventsHeld && limit < MAX_PAST && (
+        <div className="text-center">
+          <p className="text-sm text-muted-foreground">
+            Showing {events.length} of {summary.eventsHeld} past events
+          </p>
+          <Button asChild variant="outline" size="lg" className="mt-3 rounded-full px-7">
+            <Link href={`/events/past?${moreQuery(query, limit)}`} scroll={false}>
+              Show more
+            </Link>
+          </Button>
+        </div>
+      )}
     </div>
   );
 }
 
 export default async function PastEventsPage({ searchParams }: PageProps<"/events/past">) {
-  const params = (await searchParams) as Params;
+  const params = (await searchParams) as EventQueryParams;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
