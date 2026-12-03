@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "demo-users": "node --env-file=.env.local --import tsx scripts/create-demo-users.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.10",
@@ -41,6 +42,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }
