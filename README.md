@@ -17,9 +17,9 @@
 Volunteer drives in Bangladesh are full of good intentions but poorly coordinated:
 
 - Project Kombol (The Daily Star, 2013) found that "it is not uncommon to see several teams distributing in the same area while neighbouring areas are left out."
-- During the 2024 floods, residents reported that people near the main roads received relief several times while remote villages got nothing.
+- During the 2024 floods in Feni, villages along the highway received several relief trucks while remote villages received little or none (Prothom Alo, Dhaka Tribune).
 - Youth groups organise on Facebook, WhatsApp and Google Forms, which cannot see other groups' plans, cannot cap sign-ups, and keep no record of who actually showed up.
-- Free events lose roughly a third of the people who sign up (PheedLoop event data, vendor figures).
+- Free events lose a median of 28% of the people who sign up (PheedLoop Event Data Lab, vendor figures).
 
 Uthon tackles these three problems: duplicated effort, no-shows, and no proof of service.
 
@@ -67,6 +67,13 @@ npm run dev
 ```
 
 4. Open http://localhost:3000.
+
+## About the data
+
+- **Events are samples.** The events you see when you first open the site are invented so the platform can be tried out. Their places, district names and coordinates are real, but the organiser groups, volunteers and numbers are not. Sample events are labelled on every card and event page. Events created by real users are never touched.
+- **Sample events refresh every day.** A Vercel cron job calls the API at 3:00 am Bangladesh time and rebuilds the sample events relative to that day. This keeps around 30 upcoming events and a few past ones with impact reports. One sample event, the Tejgaon community kitchen, starts at 2:00 pm every day so the QR check-in can be tried live.
+- **Districts are real.** The 64 districts, their divisions and boundaries come from geoBoundaries (BBS and OCHA). Each district's default map pin is checked to fall inside its own boundary.
+- **Problem statistics are from published sources:** the PheedLoop Event Data Lab (median no-show rate of 28% for free events), Prothom Alo and Dhaka Tribune reporting on uneven flood relief in Feni in 2024, and The Daily Star on Project Kombol.
 
 ## Photo credits
 
