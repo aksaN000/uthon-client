@@ -32,7 +32,9 @@ Uthon tackles these three problems: duplicated effort, no-shows, and no proof of
 5. **QR check-in.** Organisers show a QR code that changes every 30 seconds. Volunteers scan it with their phone camera to check in, so attendance is real.
 6. **Verified certificates.** Every attended event earns verified hours and a printable certificate with a public verification link and QR code. Certificates are private unless the volunteer shares them.
 7. **Impact reports and organiser profiles.** After an event, organisers publish what it achieved (items distributed, people reached, photos only with consent). Organiser profiles show attendance and reporting rates, not star ratings.
-8. **Event basics done well.** Search and filters, list and map views, countdowns, spots left, items to bring, a hidden meeting point until you have a spot, editing and deleting your own events, joined events sorted by date, and light and dark themes.
+8. **Past events and their impact.** Ended events move to a searchable Past Events page that shows how many volunteers actually checked in and what each event achieved, with totals across all events.
+9. **Any kind of event.** Besides the eight common types, organisers can choose Other and name their own, such as Animal Welfare or Elderly Care.
+10. **Event basics done well.** Search and filters, list and map views, countdowns, spots left, items to bring, a hidden meeting point until you have a spot, editing and deleting your own events, joined events sorted by date, and light and dark themes.
 
 ## Tech stack
 
