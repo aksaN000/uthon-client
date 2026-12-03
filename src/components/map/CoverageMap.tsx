@@ -52,8 +52,7 @@ export default function CoverageMap({ districts, selected, onSelect }: Props) {
 
   return (
     <MapContainer
-      center={[23.7, 90.3]}
-      zoom={7}
+      bounds={[[20.6, 88.0], [26.7, 92.7]]}
       minZoom={6}
       scrollWheelZoom={false}
       style={{ height: 620 }}
