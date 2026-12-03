@@ -2,14 +2,14 @@ import { CalendarCheck, Clock, HandHeart, History, UserCheck } from "lucide-reac
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import EventFilters, { PAST_SORTS } from "@/components/events/EventFilters";
+import EventFilters from "@/components/events/EventFilters";
 import PastEventCard from "@/components/events/PastEventCard";
 import { EventGridSkeleton } from "@/components/events/EventSkeletons";
 import PageHeader from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { apiFetch } from "@/lib/api";
-import { cleanEventQuery, type EventQueryParams, MAX_PAST, PAGE_SIZE, pastLimit } from "@/lib/event-query";
+import { cleanEventQuery, type EventQueryParams, MAX_PAST, PAGE_SIZE, PAST_SORTS, pastLimit } from "@/lib/event-query";
 import type { PastEvents } from "@/lib/types";
 
 export const metadata: Metadata = {

@@ -7,7 +7,7 @@ import { EventGridSkeleton } from "@/components/events/EventSkeletons";
 import { EventsMap } from "@/components/map";
 import { Skeleton } from "@/components/ui/skeleton";
 import { apiFetch } from "@/lib/api";
-import { cleanEventQuery, type EventQueryParams } from "@/lib/event-query";
+import { cleanEventQuery, type EventQueryParams, UPCOMING_SORTS } from "@/lib/event-query";
 import type { UthonEvent } from "@/lib/types";
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 type Params = EventQueryParams & { view?: string };
 
 async function Results({ params }: { params: Params }) {
-  const query = cleanEventQuery(params, ["soonest", "latest", "newest"]);
+  const query = cleanEventQuery(params, UPCOMING_SORTS.map((sort) => sort.value));
   const events = await apiFetch<UthonEvent[]>(`/events?${query.toString()}`).catch(() => null);
 
   if (!events) {

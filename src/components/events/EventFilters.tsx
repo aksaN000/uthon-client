@@ -8,22 +8,12 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { DIVISIONS } from "@/lib/districts";
+import { UPCOMING_SORTS } from "@/lib/event-query";
 import { TYPE_META } from "@/lib/event-types";
 import { EVENT_TYPES } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const ALL = "all";
-
-const UPCOMING_SORTS = [
-  { value: "soonest", label: "Soonest first" },
-  { value: "latest", label: "Latest first" },
-  { value: "newest", label: "Newly added" },
-];
-
-export const PAST_SORTS = [
-  { value: "recent", label: "Most recent" },
-  { value: "oldest", label: "Oldest first" },
-];
 
 type Props = {
   sorts?: { value: string; label: string }[];

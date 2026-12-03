@@ -3,6 +3,17 @@ import { EVENT_TYPES } from "./types";
 
 export type EventQueryParams = { search?: string; type?: string; division?: string; sort?: string; limit?: string };
 
+export const UPCOMING_SORTS = [
+  { value: "soonest", label: "Soonest first" },
+  { value: "latest", label: "Latest first" },
+  { value: "newest", label: "Newly added" },
+];
+
+export const PAST_SORTS = [
+  { value: "recent", label: "Most recent" },
+  { value: "oldest", label: "Oldest first" },
+];
+
 export const PAGE_SIZE = 24;
 export const MAX_PAST = 120;
 
