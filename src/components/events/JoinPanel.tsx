@@ -35,6 +35,7 @@ import type { UthonEvent, ViewerStatus } from "@/lib/types";
 import { authedFetch, sendJson } from "@/lib/use-api";
 import { useNow } from "@/lib/use-now";
 import JoinDialog from "./JoinDialog";
+import QrScanDialog from "./QrScanDialog";
 
 function Panel({ children }: { children: React.ReactNode }) {
   return <div className="space-y-4 rounded-2xl border bg-card p-6 shadow-sm">{children}</div>;
@@ -52,6 +53,8 @@ export default function JoinPanel({ event }: { event: UthonEvent }) {
   const started = now !== null && new Date(event.eventDate).getTime() <= now;
   const ended = now !== null && new Date(event.eventDate).getTime() + event.durationHours * 3600e3 <= now;
   const full = event.capacity !== null && event.counts.going >= event.capacity;
+  const start = new Date(event.eventDate).getTime();
+  const checkInOpen = now !== null && now >= start - 2 * 3600e3 && now <= start + (event.durationHours + 3) * 3600e3;
 
   useEffect(() => {
     if (!session) return;
@@ -110,6 +113,7 @@ export default function JoinPanel({ event }: { event: UthonEvent }) {
     const organiser = Boolean(status?.isOrganizer);
     const mine = status?.participant;
     const certificate = mine?.attended ? mine.certificateCode : null;
+    const canScan = !organiser && mine?.status === "going" && !mine.attended && checkInOpen;
 
     let message: string;
     if (organiser) {
@@ -120,8 +124,10 @@ export default function JoinPanel({ event }: { event: UthonEvent }) {
           : "Check the attendance list and publish your impact report so everyone can see what this event achieved.";
     } else if (certificate) {
       message = "You checked in. Your verified hours and certificate are ready.";
-    } else if (!ended && mine?.status === "going") {
-      message = "Scan the organiser's QR code at the event to check in.";
+    } else if (canScan) {
+      message = ended
+        ? "Check-in is still open for a few hours. If you were there, scan the organiser's QR code now."
+        : "Scan the QR code on the organiser's screen to check in.";
     } else if (ended) {
       message = event.report ? "The organiser has published what it achieved." : "Thank you to everyone who came.";
     } else {
@@ -133,6 +139,7 @@ export default function JoinPanel({ event }: { event: UthonEvent }) {
         <p className="font-heading text-xl font-semibold">{ended ? "This event has ended" : "This event has started"}</p>
         <p className="text-sm text-muted-foreground">{message}</p>
         <div className="grid gap-2">
+          {canScan && <QrScanDialog eventId={event._id} />}
           {organiser && (
             <Button asChild>
               <Link href={`/dashboard/manage/${event._id}`}>
@@ -231,6 +238,13 @@ export default function JoinPanel({ event }: { event: UthonEvent }) {
           Your plan: leave at <span className="font-medium text-foreground">{participant.plan.leaveAt}</span> by{" "}
           {participant.plan.travel.toLowerCase()}.
         </p>
+
+        {checkInOpen && !participant.attended && (
+          <div className="space-y-2">
+            <p className="text-sm text-muted-foreground">Check-in is open. Scan the QR code on the organiser&apos;s screen when you arrive.</p>
+            <QrScanDialog eventId={event._id} />
+          </div>
+        )}
 
         {confirmOpen && !participant.confirmedAt && (
           <div className="rounded-xl border-2 border-marigold bg-marigold/10 p-4">
