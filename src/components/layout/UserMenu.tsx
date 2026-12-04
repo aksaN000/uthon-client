@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -35,16 +36,28 @@ const LINKS = [
   { href: "/profile", label: "My Profile", icon: UserRound },
 ];
 
-export default function UserMenu({ user }: Props) {
+function useLogout() {
   const router = useRouter();
-
-  const handleLogout = async () => {
+  return async () => {
     await signOut();
     clearApiToken();
     toast.success("You have logged out. See you soon!");
     router.push("/");
     router.refresh();
   };
+}
+
+export function LogoutButton() {
+  const handleLogout = useLogout();
+  return (
+    <Button variant="outline" className="rounded-full px-3 sm:px-4" onClick={handleLogout} aria-label="Logout">
+      <LogOut /> <span className="hidden sm:inline">Logout</span>
+    </Button>
+  );
+}
+
+export default function UserMenu({ user }: Props) {
+  const handleLogout = useLogout();
 
   return (
     <DropdownMenu>
