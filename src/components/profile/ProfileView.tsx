@@ -1,6 +1,6 @@
 "use client";
 
-import { Award, Clock, Lock, MapPin, Medal, ShieldCheck } from "lucide-react";
+import { Award, Clock, Lock, MapPin, Medal, Megaphone, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { initials } from "@/components/layout/UserMenu";
@@ -62,13 +62,10 @@ export default function ProfileView() {
         <Skeleton className="h-48 w-full rounded-3xl" />
       ) : (
         <>
-          <section className="grid gap-4 sm:grid-cols-3">
+          <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <Stat icon={Clock} value={hoursLabel(impact.verifiedHours)} label="Verified service" />
-            <Stat
-              icon={ShieldCheck}
-              value={String(impact.eventsAttended + impact.eventsOrganised)}
-              label={impact.eventsOrganised > 0 ? `Events (${impact.eventsOrganised} organised)` : "Events attended"}
-            />
+            <Stat icon={ShieldCheck} value={String(impact.eventsAttended)} label="Events attended" />
+            <Stat icon={Megaphone} value={String(impact.eventsOrganised)} label="Events organised" />
             <Stat icon={MapPin} value={String(impact.districts.length)} label="Districts helped" />
           </section>
 
