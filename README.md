@@ -26,16 +26,16 @@ Uthon tackles these three problems: duplicated effort, no-shows, and no proof of
 
 ## Features
 
-1. **Coverage map.** A map of all 64 districts shaded by upcoming events, filterable by event type and time window, listing the busiest districts and the ones with nothing planned.
-2. **Duplicate warning.** While creating an event, Uthon checks for events of the same type within 5 km in the same week and suggests nearby districts with no coverage.
-3. **Waitlist that fills itself.** Events can have a volunteer limit. When full, people join a waitlist and are promoted automatically, and safely, when someone drops out.
-4. **Commitment loop against no-shows.** Volunteers plan how and when they will travel, add the event to their phone calendar with built-in reminders, and confirm they are still coming 48 hours before. Unconfirmed spots go to the waitlist.
-5. **QR check-in.** Organisers show a QR code that changes every 30 seconds. Volunteers scan it with their phone camera to check in, so attendance is real.
-6. **Verified certificates.** Every attended event earns verified hours and a printable certificate with a public verification link and QR code. Certificates are private unless the volunteer shares them.
-7. **Impact reports and organiser profiles.** After an event, organisers publish what it achieved (items distributed, people reached, photos only with consent). Organiser profiles show attendance and reporting rates, not star ratings.
-8. **Past events and their impact.** Ended events move to a searchable Past Events page that shows how many volunteers actually checked in and what each event achieved, with totals across all events.
-9. **Any kind of event.** Besides the eight common types, organisers can choose Other and name their own, such as Animal Welfare or Elderly Care.
-10. **Event basics done well.** Search and filters, list and map views, countdowns, spots left, items to bring, a hidden meeting point until you have a spot, editing and deleting your own events, joined events sorted by date, and light and dark themes.
+- **Coverage map.** A map of all 64 districts shaded by upcoming events, filterable by event type and time window, listing the busiest districts and the ones with nothing planned.
+- **Duplicate warning.** While creating an event, Uthon checks for events of the same type within 5 km in the same week and suggests nearby districts with no coverage.
+- **Waitlist that fills itself.** Events can have a volunteer limit. When full, people join a waitlist and are promoted automatically, and safely, when someone drops out.
+- **Commitment loop against no-shows.** Volunteers plan how and when they will travel, add the event to their phone calendar with built-in reminders, and confirm they are still coming 48 hours before. Unconfirmed spots go to the waitlist.
+- **QR check-in.** Organisers show a QR code that changes every 30 seconds. Volunteers scan it with their phone camera to check in, so attendance is real.
+- **Verified certificates.** Every attended event earns verified hours and a printable certificate with a public verification link and QR code. Organisers earn them too, once volunteers have checked in at their event. Certificates are private unless their owner shares them.
+- **Impact reports and organiser profiles.** After an event, organisers publish what it achieved (items distributed, people reached, photos only with consent). Organiser profiles show attendance and reporting rates, not star ratings.
+- **Past events and their impact.** Ended events move to a searchable Past Events page that shows how many volunteers actually checked in and what each event achieved, with totals across all events.
+- **Any kind of event.** Besides the eight common types, organisers can choose Other and name their own, such as Animal Welfare or Elderly Care.
+- **Event basics done well.** Search and filters, list and map views, countdowns, spots left, items to bring, a hidden meeting point until you have a spot, editing and deleting your own events, joined events sorted by date, and light and dark themes.
 
 ## Tech stack
 
