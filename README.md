@@ -36,6 +36,7 @@ Uthon tackles these three problems: duplicated effort, no-shows, and no proof of
 - **Past events and their impact.** Ended events move to a searchable Past Events page that shows how many volunteers actually checked in and what each event achieved, with totals across all events.
 - **Any kind of event.** Besides the eight common types, organisers can choose Other and name their own, such as Animal Welfare or Elderly Care.
 - **Event basics done well.** Search and filters, list and map views, countdowns, spots left, items to bring, a hidden meeting point until you have a spot, editing and deleting your own events, joined events sorted by date, and light and dark themes.
+- **Fast where it counts.** The site and API run in Mumbai, next to the database. Public pages reuse API answers for a minute, the login is kept in a short-lived cookie, every main route shows a skeleton the moment it is clicked, and the QR reader and maps load only when they are needed.
 
 ## Tech stack
 
