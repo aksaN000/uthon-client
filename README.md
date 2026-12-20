@@ -73,7 +73,7 @@ Uthon tackles these three problems: duplicated effort, no-shows, and no proof of
 - next-themes, sonner, qrcode.react
 - Express API (separate repository) secured with JWT
 
-## How it fits together
+## Architecture
 
 ```mermaid
 flowchart LR
