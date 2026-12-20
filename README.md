@@ -9,7 +9,8 @@
 **Server repository:** https://github.com/aksaN000/uthon-server
 
 <p align="center">
-  <img src="docs/screenshots/home.webp" width="100%" alt="Home page with the live coverage note" />
+  <img src="docs/screenshots/home.webp" width="74%" alt="Home page with the live coverage note" />
+  <img src="docs/screenshots/phone.webp" width="22%" alt="Home page on a phone" />
 </p>
 
 | Coverage map | An event you joined |
