@@ -6,7 +6,7 @@ import { CountdownBadge, SampleBadge, SpotsBar, TypeBadge } from "@/components/e
 import EventImage from "@/components/events/EventImage";
 import JoinPanel from "@/components/events/JoinPanel";
 import ImpactReport from "@/components/events/ImpactReport";
-import { EventsMap } from "@/components/map";
+import { SmallEventMap } from "@/components/map";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ApiError, apiFetch } from "@/lib/api";
 import { typeLabel } from "@/lib/event-types";
@@ -123,7 +123,7 @@ export default async function EventPage({ params }: PageProps<"/events/[id]">) {
               Approximate location. The exact meeting point is shared with volunteers who have a spot.
             </p>
             <div className="mt-4">
-              <EventsMap events={[event]} height={320} />
+              <SmallEventMap events={[event]} height={320} />
             </div>
           </section>
 
