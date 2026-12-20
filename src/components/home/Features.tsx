@@ -43,12 +43,15 @@ export default function Features() {
         description="Every feature answers a real problem that volunteer groups in Bangladesh run into."
         align="center"
       />
-      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {FEATURES.map(({ icon: Icon, title, body }) => (
-          <div key={title} className="flex h-full flex-col rounded-2xl border bg-card p-6 shadow-sm">
-            <span className="flex size-12 items-center justify-center rounded-xl bg-accent text-accent-foreground">
-              <Icon className="size-6" />
-            </span>
+      <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {FEATURES.map(({ icon: Icon, title, body }, i) => (
+          <div key={title} className="border-t pt-6">
+            <div className="flex items-center justify-between">
+              <span className="flex size-11 items-center justify-center rounded-full bg-accent text-accent-foreground">
+                <Icon className="size-5" />
+              </span>
+              <span className="font-heading text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+            </div>
             <h3 className="mt-5 text-xl font-semibold">{title}</h3>
             <p className="mt-2 leading-relaxed text-muted-foreground">{body}</p>
           </div>
