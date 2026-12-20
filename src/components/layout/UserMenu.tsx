@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarCheck, CalendarPlus, LayoutList, LogOut, UserRound } from "lucide-react";
+import { CalendarCheck, CalendarPlus, LayoutDashboard, LayoutList, LogOut, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -30,6 +30,7 @@ export function initials(name: string) {
 }
 
 const LINKS = [
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/events/create", label: "Create Event", icon: CalendarPlus },
   { href: "/dashboard/manage", label: "Manage Events", icon: LayoutList },
   { href: "/dashboard/joined", label: "Joined Events", icon: CalendarCheck },
