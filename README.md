@@ -112,3 +112,7 @@ npm run dev
 ## Photo credits
 
 Photos are openly licensed from Wikimedia Commons and credited on the home page gallery. District boundaries are from geoBoundaries (BBS and OCHA, CC BY 3.0 IGO). Map tiles are from OpenStreetMap contributors.
+
+## License
+
+[MIT](LICENSE)
