@@ -12,7 +12,7 @@ export default function PastEventCard({ event }: { event: UthonEvent }) {
   const headline = report?.itemsDistributed[0];
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
       <div className="relative">
         <EventImage
           src={event.thumbnail}
@@ -77,7 +77,7 @@ export default function PastEventCard({ event }: { event: UthonEvent }) {
 
         <Link
           href={`/events/${event._id}`}
-          className="mt-2 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+          className="mt-2 text-sm font-semibold text-primary underline-offset-4 after:absolute after:inset-0 hover:underline"
         >
           {report ? "See what it achieved" : "View event"}
         </Link>
