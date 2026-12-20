@@ -1,11 +1,12 @@
 "use client";
 
-import jsQR from "jsqr";
 import { CameraOff, QrCode } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+
+type Decode = typeof import("jsqr").default;
 
 function checkInPath(text: string, eventId: string) {
   try {
@@ -36,6 +37,7 @@ function Scanner({ eventId, onFound }: { eventId: string; onFound: (path: string
     let stream: MediaStream | null = null;
     let frame = 0;
     let stopped = false;
+    let decode: Decode | null = null;
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("2d", { willReadFrequently: true });
 
@@ -47,7 +49,7 @@ function Scanner({ eventId, onFound }: { eventId: string; onFound: (path: string
         canvas.height = video.videoHeight;
         context.drawImage(video, 0, 0, canvas.width, canvas.height);
         const image = context.getImageData(0, 0, canvas.width, canvas.height);
-        const code = jsQR(image.data, image.width, image.height, { inversionAttempts: "dontInvert" });
+        const code = decode?.(image.data, image.width, image.height, { inversionAttempts: "dontInvert" });
         if (code?.data) {
           const result = checkInPath(code.data, eventId);
           if (result.path) {
@@ -75,6 +77,7 @@ function Scanner({ eventId, onFound }: { eventId: string; onFound: (path: string
         const video = videoRef.current;
         if (!video) return;
         video.srcObject = media;
+        decode = (await import("jsqr")).default;
         await video.play().catch(() => {});
         setStatus("scanning");
         frame = requestAnimationFrame(scan);
