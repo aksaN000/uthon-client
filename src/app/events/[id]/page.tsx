@@ -53,7 +53,7 @@ export default async function EventPage({ params }: PageProps<"/events/[id]">) {
           sizes="100vw"
           className="aspect-[16/9] rounded-3xl sm:aspect-[21/8]"
         />
-        <div className="absolute left-4 top-4 flex gap-2">
+        <div className="absolute left-4 right-4 top-4 flex flex-wrap gap-2">
           <TypeBadge type={event.type} label={typeLabel(event)} className="text-sm" />
           <CountdownBadge date={event.eventDate} hours={event.durationHours} className="text-sm" />
           {event.seed && <SampleBadge className="text-sm" />}
