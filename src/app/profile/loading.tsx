@@ -1,5 +1,5 @@
-import PageSkeleton from "@/components/PageSkeleton";
+import DashboardSkeleton from "@/components/dashboard/DashboardSkeleton";
 
 export default function Loading() {
-  return <PageSkeleton variant="page" />;
+  return <DashboardSkeleton />;
 }
