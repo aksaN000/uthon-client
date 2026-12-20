@@ -19,6 +19,7 @@ const COLUMNS = [
       { href: "/dashboard/joined", label: "My joined events" },
       { href: "/profile", label: "My impact" },
       { href: "/verify", label: "Verify a certificate" },
+      { href: "/terms", label: "Terms and privacy" },
     ],
   },
 ];
