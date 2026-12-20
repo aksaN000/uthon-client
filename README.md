@@ -19,6 +19,17 @@
 | **Dashboard** | **Verified certificate** |
 | ![Dashboard overview with what needs you, hours, sign-ups and upcoming events](docs/screenshots/dashboard.webp) | ![Certificate of service with a QR code that anyone can scan to verify it](docs/screenshots/certificate.webp) |
 
+<details>
+<summary>More screenshots</summary>
+
+| Past events and their impact | Creating an event |
+|---|---|
+| ![Past events with totals from the impact reports](docs/screenshots/past.webp) | ![Create an event form with type, description and photo](docs/screenshots/create.webp) |
+| **Managing your events** | **My impact** |
+| ![Manage events with an on-now event ready for check-in](docs/screenshots/manage.webp) | ![My impact with verified hours, hours by cause and milestones](docs/screenshots/impact.webp) |
+
+</details>
+
 **Try it without signing up:** the login page has two demo buttons, one for a volunteer and one for an organiser.
 
 | Demo account | Email | Password |
