@@ -1,8 +1,8 @@
 "use client";
 
-import { CalendarPlus, Eye, FileWarning, Pencil, Trash2, Users } from "lucide-react";
+import { CalendarPlus, Eye, FileWarning, Pencil, QrCode, Trash2, Users } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { TypeBadge } from "@/components/events/EventBadges";
 import EventImage from "@/components/events/EventImage";
@@ -24,32 +24,19 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { typeLabel } from "@/lib/event-types";
 import { formatDateTime } from "@/lib/format";
 import type { UthonEvent } from "@/lib/types";
-import { authedFetch, sendJson } from "@/lib/use-api";
+import { sendJson } from "@/lib/use-api";
 import { useNow } from "@/lib/use-now";
+import { isRunningNow, reportDue, useDashboard } from "./DashboardData";
 
 export default function ManageEvents() {
-  const [events, setEvents] = useState<UthonEvent[] | null>(null);
+  const { mine: events, removeEvent } = useDashboard();
   const [tab, setTab] = useState("upcoming");
   const now = useNow();
-
-  useEffect(() => {
-    let active = true;
-    authedFetch<UthonEvent[]>("/events/mine")
-      .then((data) => active && setEvents(data))
-      .catch((error: Error) => {
-        if (!active) return;
-        toast.error(error.message);
-        setEvents([]);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const remove = async (event: UthonEvent) => {
     try {
       await sendJson(`/events/${event._id}`, "DELETE");
-      setEvents((list) => list?.filter((e) => e._id !== event._id) ?? null);
+      removeEvent(event._id);
       toast.success(`"${event.title}" was deleted`);
     } catch (error) {
       toast.error((error as Error).message);
@@ -66,8 +53,9 @@ export default function ManageEvents() {
     );
   }
 
-  const upcoming = events.filter((e) => new Date(e.eventDate).getTime() >= now).reverse();
-  const past = events.filter((e) => new Date(e.eventDate).getTime() < now);
+  const endsAt = (e: UthonEvent) => new Date(e.eventDate).getTime() + e.durationHours * 3600e3;
+  const upcoming = events.filter((e) => endsAt(e) >= now).reverse();
+  const past = events.filter((e) => endsAt(e) < now);
   const shown = tab === "upcoming" ? upcoming : past;
 
   if (events.length === 0) {
@@ -99,13 +87,15 @@ export default function ManageEvents() {
       <ul className="space-y-4">
         {shown.map((event) => {
           const isPast = tab === "past";
+          const onNow = isRunningNow(event, now);
           return (
             <li key={event._id} className="flex flex-col gap-4 rounded-2xl border bg-card p-4 shadow-sm sm:flex-row sm:items-center">
               <EventImage src={event.thumbnail} alt={event.title} type={event.type} sizes="200px" className="aspect-[16/10] w-full shrink-0 rounded-xl sm:w-44" />
               <div className="min-w-0 flex-1 space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <TypeBadge type={event.type} label={typeLabel(event)} />
-                  {isPast && !event.report && (
+                  {onNow && <Badge className="border-0 bg-leaf text-leaf-foreground">On now</Badge>}
+                  {reportDue(event, now) && (
                     <Badge variant="outline" className="gap-1 border-marigold text-foreground">
                       <FileWarning className="size-3" /> Report pending
                     </Badge>
@@ -125,6 +115,13 @@ export default function ManageEvents() {
                 </p>
               </div>
               <div className="flex flex-wrap gap-2 sm:flex-col">
+                {onNow && (
+                  <Button asChild size="sm" className="bg-leaf text-leaf-foreground hover:bg-leaf/90">
+                    <Link href={`/dashboard/manage/${event._id}/check-in`}>
+                      <QrCode /> Check-in
+                    </Link>
+                  </Button>
+                )}
                 <Button asChild size="sm">
                   <Link href={`/dashboard/manage/${event._id}`}>
                     <Users /> {isPast ? "Attendance & report" : "Attendees"}
