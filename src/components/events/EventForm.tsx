@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
+import DatePicker from "@/components/forms/DatePicker";
 import TextField from "@/components/forms/TextField";
 import { LocationPicker } from "@/components/map";
 import { Button } from "@/components/ui/button";
@@ -322,7 +323,7 @@ export default function EventForm({ event }: { event?: UthonEvent }) {
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="date">Date</FieldLabel>
-                  <Input {...field} id="date" type="date" min={today} aria-invalid={fieldState.invalid} />
+                  <DatePicker id="date" value={field.value} onChange={field.onChange} min={today} invalid={fieldState.invalid} />
                   <FieldError errors={[fieldState.error]} />
                 </Field>
               )}
