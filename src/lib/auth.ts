@@ -14,6 +14,9 @@ export function connectAuthDb() {
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, { client }),
+  session: {
+    cookieCache: { enabled: true, maxAge: 5 * 60 },
+  },
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 6,
