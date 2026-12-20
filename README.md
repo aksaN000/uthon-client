@@ -88,6 +88,10 @@ flowchart LR
 
 BetterAuth stores users and sessions in MongoDB and signs short-lived JWTs. The client sends the token to the Express API, which verifies it against BetterAuth's public keys and takes the user's identity from the token, never from the request body. Owner-only actions like editing or deleting an event are enforced on the server.
 
+## Tests
+
+`npm test` runs the unit tests in `tests/` with Node's built-in test runner: countdown labels, Dhaka time conversion, the event search filters, the password rule, custom event types and the calendar invite builder. CI runs them, along with the typecheck and lint, on every push.
+
 ## Running locally
 
 1. Start the server from the `uthon-server` repository first.
