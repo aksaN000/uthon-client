@@ -4,7 +4,8 @@ import { nextCookies } from "better-auth/next-js";
 import { jwt } from "better-auth/plugins";
 import { MongoClient } from "mongodb";
 
-const client = new MongoClient(process.env.MONGODB_URI ?? "mongodb://127.0.0.1:27017");
+const cache = globalThis as typeof globalThis & { uthonAuthMongo?: MongoClient };
+const client = (cache.uthonAuthMongo ??= new MongoClient(process.env.MONGODB_URI ?? "mongodb://127.0.0.1:27017", { maxPoolSize: 5, maxIdleTimeMS: 30_000 }));
 const db = client.db(process.env.DB_NAME ?? "uthon");
 const siteUrl = process.env.BETTER_AUTH_URL ?? "http://localhost:3000";
 
