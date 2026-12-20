@@ -10,7 +10,7 @@ import { useSession } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
-import UserMenu, { LogoutButton } from "./UserMenu";
+import UserMenu from "./UserMenu";
 
 const NAV_LINKS = [
   { href: "/events", label: "Upcoming Events" },
@@ -59,10 +59,7 @@ export default function Navbar() {
           {isPending ? (
             <Skeleton className="size-10 rounded-full" />
           ) : session ? (
-            <>
-              <UserMenu user={session.user} />
-              <LogoutButton />
-            </>
+            <UserMenu user={session.user} />
           ) : (
             <Button asChild className="rounded-full px-5">
               <Link href="/login">Login</Link>

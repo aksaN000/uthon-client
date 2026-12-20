@@ -5,10 +5,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -48,15 +48,6 @@ function useLogout() {
   };
 }
 
-export function LogoutButton() {
-  const handleLogout = useLogout();
-  return (
-    <Button variant="outline" className="rounded-full px-3 sm:px-4" onClick={handleLogout} aria-label="Logout">
-      <LogOut /> <span className="hidden sm:inline">Logout</span>
-    </Button>
-  );
-}
-
 export default function UserMenu({ user }: Props) {
   const handleLogout = useLogout();
 
@@ -78,19 +69,27 @@ export default function UserMenu({ user }: Props) {
         </TooltipTrigger>
         <TooltipContent side="bottom">{user.name}</TooltipContent>
       </Tooltip>
-      <DropdownMenuContent align="end" className="w-60">
-        <DropdownMenuLabel className="font-normal">
-          <p className="truncate font-semibold">{user.name}</p>
-          <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+      <DropdownMenuContent align="end" className="w-72">
+        <DropdownMenuLabel className="flex items-center gap-3 py-2 font-normal text-foreground">
+          <Avatar className="size-10">
+            {user.image && <AvatarImage src={user.image} alt="" />}
+            <AvatarFallback className="bg-secondary font-semibold text-secondary-foreground">{initials(user.name)}</AvatarFallback>
+          </Avatar>
+          <span className="min-w-0">
+            <span className="block truncate text-sm font-semibold">{user.name}</span>
+            <span className="block truncate text-xs text-muted-foreground">{user.email}</span>
+          </span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        {LINKS.map(({ href, label, icon: Icon }) => (
-          <DropdownMenuItem key={href} asChild>
-            <Link href={href}>
-              <Icon /> {label}
-            </Link>
-          </DropdownMenuItem>
-        ))}
+        <DropdownMenuGroup>
+          {LINKS.map(({ href, label, icon: Icon }) => (
+            <DropdownMenuItem key={href} asChild>
+              <Link href={href}>
+                <Icon /> {label}
+              </Link>
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive" onSelect={handleLogout}>
           <LogOut /> Logout
