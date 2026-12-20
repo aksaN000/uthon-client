@@ -11,11 +11,12 @@ export class ApiError extends Error {
 
 export async function apiFetch<T>(path: string, init: RequestInit & { token?: string | null } = {}): Promise<T> {
   const { token, headers, ...rest } = init;
+  const publicRead = !token && (!rest.method || rest.method === "GET");
   const res = await fetch(`${API_URL}${path}`, {
-    cache: "no-store",
+    ...(publicRead ? { next: { revalidate: 60 } } : { cache: "no-store" as const }),
     ...rest,
     headers: {
-      "Content-Type": "application/json",
+      ...(rest.body ? { "Content-Type": "application/json" } : {}),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...headers,
     },
