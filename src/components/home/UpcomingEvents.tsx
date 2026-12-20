@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarX } from "lucide-react";
+import { CalendarX } from "lucide-react";
 import Link from "next/link";
 import { EventGrid } from "@/components/events/EventCard";
 import { Button } from "@/components/ui/button";
@@ -25,16 +25,5 @@ export default async function UpcomingEvents() {
     );
   }
 
-  return (
-    <>
-      <EventGrid events={events} />
-      <div className="mt-10 text-center">
-        <Button asChild variant="outline" size="lg" className="rounded-full px-7">
-          <Link href="/events">
-            See all upcoming events <ArrowRight />
-          </Link>
-        </Button>
-      </div>
-    </>
-  );
+  return <EventGrid events={events} />;
 }

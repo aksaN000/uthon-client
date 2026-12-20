@@ -1,3 +1,5 @@
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { Suspense } from "react";
 import { EventGridSkeleton } from "@/components/events/EventSkeletons";
 import Features from "@/components/home/Features";
@@ -9,6 +11,7 @@ import RecentImpact from "@/components/home/RecentImpact";
 import UpcomingEvents from "@/components/home/UpcomingEvents";
 import WhyUthon from "@/components/home/WhyUthon";
 import SectionHeading from "@/components/SectionHeading";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Home() {
@@ -20,11 +23,13 @@ export default function Home() {
 
       <section className="bg-muted/50 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionHeading
-            eyebrow="Coming up"
-            title="Recent upcoming events"
-            description="The six nearest events on Uthon. Join one this week."
-          />
+          <SectionHeading eyebrow="Coming up" title="Happening soon" description="The six nearest events on Uthon. Join one this week.">
+            <Button asChild variant="outline" className="rounded-full">
+              <Link href="/events">
+                See all upcoming events <ArrowRight />
+              </Link>
+            </Button>
+          </SectionHeading>
           <div className="mt-12">
             <Suspense fallback={<EventGridSkeleton />}>
               <UpcomingEvents />
