@@ -12,11 +12,11 @@ export default async function ManageEventPage({ params }: PageProps<"/dashboard/
   const event = await apiFetch<UthonEvent>(`/events/${id}`).catch(() => null);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+    <div>
       <Link href="/dashboard/manage" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="size-4" /> All my events
       </Link>
-      <h1 className="mt-4 text-3xl font-semibold sm:text-4xl">{event?.title ?? "Event"}</h1>
+      <h1 className="mt-4 text-3xl font-semibold">{event?.title ?? "Event"}</h1>
       <div className="mt-6">
         <EventAttendees id={id} />
       </div>
