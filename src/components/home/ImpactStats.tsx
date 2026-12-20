@@ -7,20 +7,21 @@ export default async function ImpactStats() {
 
   const items = [
     { value: stats.upcomingEvents, label: "Upcoming events" },
-    { value: stats.volunteers, label: "Volunteers signed up" },
-    { value: stats.verifiedHours, label: "Verified service hours" },
+    { value: stats.volunteers, label: "Volunteers" },
+    { value: stats.verifiedHours, label: "Verified hours" },
     { value: stats.districtsReached, label: "Districts reached" },
   ];
 
   return (
     <div>
-      <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {items.map((item) => (
-          <div key={item.label} className="rounded-2xl border bg-card p-6 text-center shadow-sm">
+      <dl className="grid grid-cols-2 overflow-hidden rounded-3xl border bg-card lg:grid-cols-4">
+        {items.map((item, i) => (
+          <div
+            key={item.label}
+            className={`flex flex-col-reverse gap-1 p-6 text-center sm:p-8 ${i % 2 === 1 ? "border-l" : ""} ${i > 1 ? "border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}
+          >
             <dt className="text-sm text-muted-foreground">{item.label}</dt>
-            <dd className="mt-2 font-heading text-4xl font-semibold text-primary sm:text-5xl">
-              {item.value.toLocaleString("en-US")}
-            </dd>
+            <dd className="font-heading text-4xl font-semibold sm:text-5xl">{item.value.toLocaleString("en-US")}</dd>
           </div>
         ))}
       </dl>
