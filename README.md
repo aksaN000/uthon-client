@@ -1,10 +1,23 @@
 # Uthon
 
+[![CI](https://github.com/aksaN000/uthon-client/actions/workflows/ci.yml/badge.svg)](https://github.com/aksaN000/uthon-client/actions/workflows/ci.yml)
+
 **Uthon** (উঠোন, the courtyard where neighbours gather) is a community service platform for Bangladesh. People create local social-service events such as winter clothes drives, cleanups, tree planting and flood relief, others join them, and everyone can see where help is already going and where it is not.
 
 **Live site:** https://uthon-client.vercel.app
 
 **Server repository:** https://github.com/aksaN000/uthon-server
+
+<p align="center">
+  <img src="docs/screenshots/home.webp" width="74%" alt="Home page with the live coverage note" />
+  <img src="docs/screenshots/phone.webp" width="22%" alt="Home page on a phone" />
+</p>
+
+| Coverage map | An event you joined |
+|---|---|
+| ![Coverage map of Bangladesh shaded by upcoming events, with the busiest and empty districts](docs/screenshots/coverage.webp) | ![Event page with photo, organiser, spots left and the meeting point shown to people going](docs/screenshots/event.webp) |
+| **Dashboard** | **Verified certificate** |
+| ![Dashboard overview with what needs you, hours, sign-ups and upcoming events](docs/screenshots/dashboard.webp) | ![Certificate of service with a QR code that anyone can scan to verify it](docs/screenshots/certificate.webp) |
 
 **Try it without signing up:** the login page has two demo buttons, one for a volunteer and one for an organiser.
 
@@ -51,10 +64,16 @@ Uthon tackles these three problems: duplicated effort, no-shows, and no proof of
 
 ## How it fits together
 
-```
-Browser ──> Next.js (pages, BetterAuth) ──issues JWT──> Express API ──> MongoDB
-                     │                                       ▲
-                     └──── /api/auth/jwks (public keys) ─────┘
+```mermaid
+flowchart LR
+  user([Browser]) --> site["Next.js site<br/>Vercel, Mumbai"]
+  site -- "Better Auth sessions<br/>and Google sign-in" --> db[("MongoDB Atlas<br/>2dsphere index")]
+  site -- "REST with a short-lived JWT" --> api["Express API<br/>Vercel, Mumbai"]
+  api -- "verifies the JWT with<br/>the site's public keys" --> site
+  api --> db
+  user -- "map tiles" --> osm["OpenStreetMap"]
+  phone([Volunteer's phone]) -- "scans the 60 second<br/>check-in QR code" --> api
+  cron["Vercel cron, 3 am Dhaka"] -- "refreshes the sample events" --> api
 ```
 
 BetterAuth stores users and sessions in MongoDB and signs short-lived JWTs. The client sends the token to the Express API, which verifies it against BetterAuth's public keys and takes the user's identity from the token, never from the request body. Owner-only actions like editing or deleting an event are enforced on the server.
